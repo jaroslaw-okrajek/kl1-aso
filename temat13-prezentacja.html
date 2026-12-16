@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASO – Temat 13 – Prezentacja</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#f8fafc; --surface:#ffffff; --surface-2:#f8fafc; --border:#e2e8f0;
+    --text:#0f172a; --text-muted:#64748b; --text-soft:#475569;
+    --accent:#0ea5e9; --accent-deep:#0369a1; --accent-soft:#e0f2fe;
+    --terminal-bg:#0f172a; --terminal-text:#e2e8f0; --terminal-green:#4ade80; --terminal-blue:#60a5fa; --terminal-yellow:#fbbf24;
+    --success:#22c55e; --success-soft:#dcfce7;
+    --warning:#f59e0b; --warning-soft:#fef3c7;
+    --danger:#ef4444; --danger-soft:#fee2e2;
+    --shadow-sm:0 1px 3px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04);
+    --shadow-md:0 4px 14px rgba(15,23,42,.08),0 2px 4px rgba(15,23,42,.04);
+    --shadow-lg:0 20px 40px rgba(15,23,42,.1);
+    --radius:22px; --radius-sm:14px;
+  }
+  html, body { height:100%; font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); overflow:hidden; -webkit-font-smoothing:antialiased; }
+  .deck { position:relative; width:100vw; height:100vh; }
+  .slide { position:absolute; inset:0; padding:80px 5vw 100px; display:none; flex-direction:column; justify-content:center; overflow-y:auto; }
+  .slide.active { display:flex; animation:slideIn .45s cubic-bezier(.16,1,.3,1); }
+  @keyframes slideIn { from { opacity:0; transform:translateY(20px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+  .top-bar { position:fixed; top:0; left:0; right:0; height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 2rem; background:rgba(255,255,255,.9); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); font-size:1rem; color:var(--text-muted); z-index:95; }
+  .top-bar .school { display:flex; align-items:center; gap:.7rem; color:var(--text-soft); font-weight:600; font-size:1.05rem; }
+  .top-bar .school::before { content:""; width:10px; height:10px; background:var(--accent); border-radius:50%; box-shadow:0 0 0 5px rgba(14,165,233,.15); }
+  .top-bar .teacher strong { color:var(--accent-deep); font-weight:700; font-size:1.05rem; }
+  .progress { position:fixed; top:64px; left:0; height:4px; background:linear-gradient(90deg,#0ea5e9,#22c55e,#f59e0b); transition:width .4s cubic-bezier(.16,1,.3,1); z-index:100; border-radius:0 4px 4px 0; }
+  h1 { font-size:clamp(2.6rem,5.5vw,4.5rem); font-weight:800; line-height:1.1; letter-spacing:-.03em; color:var(--text); margin-bottom:1.2rem; }
+  h2 { font-size:clamp(2rem,3.8vw,3rem); font-weight:800; letter-spacing:-.02em; color:var(--text); margin-bottom:1.8rem; line-height:1.15; }
+  h2 .emoji { display:inline-block; font-size:.95em; margin-right:.4em; vertical-align:-.05em; }
+  h3 { font-size:clamp(1.35rem,1.9vw,1.55rem); font-weight:800; color:var(--text); margin-bottom:.8rem; letter-spacing:-.01em; }
+  p, li { font-size:clamp(1.2rem,1.8vw,1.5rem); line-height:1.6; color:var(--text-soft); font-weight:500; }
+  ul, ol { padding-left:1.5em; }
+  li { margin-bottom:.75rem; }
+  li::marker { color:var(--accent); font-weight:800; }
+  strong { color:var(--text); font-weight:800; }
+  .title-slide { text-align:center; align-items:center; background:radial-gradient(circle at 20% 10%,rgba(14,165,233,.12),transparent 45%),radial-gradient(circle at 80% 80%,rgba(34,197,94,.12),transparent 45%),radial-gradient(circle at 60% 30%,rgba(15,23,42,.08),transparent 40%); }
+  .title-slide .eyebrow { display:inline-flex; align-items:center; gap:.6rem; background:rgba(255,255,255,.95); border:1px solid var(--border); box-shadow:var(--shadow-sm); color:var(--accent-deep); padding:.7em 1.4em; border-radius:999px; font-size:1.1rem; font-weight:700; margin-bottom:2rem; letter-spacing:.02em; }
+  .title-slide .eyebrow::before { content:""; width:9px; height:9px; background:var(--accent); border-radius:50%; }
+  .title-slide h1 { font-size:clamp(2.8rem,6vw,5rem); background:linear-gradient(120deg,#0369a1 0%,#0ea5e9 40%,#22c55e 90%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; max-width:22ch; margin:0 auto 1.5rem; }
+  .title-slide .subtitle { font-size:clamp(1.3rem,2vw,1.75rem); color:var(--text-muted); max-width:55ch; margin:0 auto; line-height:1.5; font-weight:500; }
+  .title-slide .hint { margin-top:2.5rem; font-size:1rem; color:var(--text-muted); display:inline-flex; align-items:center; gap:.7rem; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:.7em 1.3em; box-shadow:var(--shadow-sm); }
+  .title-slide .hint kbd { display:inline-block; background:var(--surface-2); border:1px solid var(--border); border-bottom-width:2px; border-radius:6px; padding:.2em .6em; font-family:"SF Mono",Consolas,monospace; font-size:.85em; color:var(--text); font-weight:700; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:1.9rem 2rem; box-shadow:var(--shadow-sm); transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s; position:relative; overflow:hidden; }
+  .card::before { content:""; position:absolute; top:0; left:0; width:100%; height:5px; background:var(--accent); opacity:.9; }
+  .card.success::before { background:var(--success); }
+  .card.warning::before { background:var(--warning); }
+  .card.danger::before { background:var(--danger); }
+  .card .icon { display:inline-flex; align-items:center; justify-content:center; width:58px; height:58px; border-radius:16px; font-size:1.9rem; margin-bottom:1.1rem; background:var(--accent-soft); }
+  .card.success .icon { background:var(--success-soft); }
+  .card.warning .icon { background:var(--warning-soft); }
+  .card.danger .icon { background:var(--danger-soft); }
+  .card p, .card li { font-size:clamp(1.05rem,1.4vw,1.25rem); line-height:1.55; color:var(--text-soft); }
+  .card ul { padding-left:1.3em; margin:0; }
+  .card li { margin-bottom:.5rem; }
+  .highlight { background:linear-gradient(135deg,var(--accent-soft) 0%,rgba(255,255,255,.5) 100%); border:1px solid rgba(14,165,233,.2); border-left:6px solid var(--accent); border-radius:var(--radius-sm); padding:1.3rem 1.7rem; margin:1.3rem 0; font-size:clamp(1.15rem,1.6vw,1.4rem); line-height:1.5; color:var(--text-soft); box-shadow:var(--shadow-sm); font-weight:500; }
+  .highlight strong { color:var(--accent-deep); font-weight:800; }
+  .highlight.success { background:linear-gradient(135deg,var(--success-soft) 0%,rgba(255,255,255,.5) 100%); border-color:rgba(34,197,94,.2); border-left-color:var(--success); }
+  .highlight.success strong { color:#15803d; }
+  .highlight.warning { background:linear-gradient(135deg,var(--warning-soft) 0%,rgba(255,255,255,.5) 100%); border-color:rgba(245,158,11,.2); border-left-color:var(--warning); }
+  .highlight.warning strong { color:#b45309; }
+  .highlight.danger { background:linear-gradient(135deg,var(--danger-soft) 0%,rgba(255,255,255,.5) 100%); border-color:rgba(239,68,68,.2); border-left-color:var(--danger); }
+  .highlight.danger strong { color:#b91c1c; }
+  .terminal { background:var(--terminal-bg); border-radius:var(--radius-sm); padding:1.5rem 1.8rem; font-family:"SF Mono",Consolas,"Courier New",monospace; font-size:clamp(1rem,1.4vw,1.25rem); line-height:1.7; color:var(--terminal-text); box-shadow:var(--shadow-lg); margin:1.2rem 0; overflow-x:auto; border:1px solid rgba(56,189,248,.2); }
+  .terminal .prompt { color:var(--terminal-green); font-weight:700; }
+  .terminal .cmd { color:var(--terminal-text); }
+  .terminal .out { color:var(--terminal-blue); }
+  .terminal .warn { color:#f87171; font-weight:700; }
+  .terminal .comment { color:#64748b; font-style:italic; }
+  .terminal .title-bar { display:flex; align-items:center; gap:.5rem; margin-bottom:1rem; padding-bottom:.8rem; border-bottom:1px solid rgba(148,163,184,.2); }
+  .terminal .dot { width:14px; height:14px; border-radius:50%; }
+  .terminal .dot.red { background:#ef4444; }
+  .terminal .dot.yellow { background:#f59e0b; }
+  .terminal .dot.green { background:#22c55e; }
+  .terminal .title-text { margin-left:.8rem; color:#94a3b8; font-size:.9em; font-family:"Inter",sans-serif; font-weight:600; }
+  code { background:var(--surface-2); border:1px solid var(--border); padding:.15em .55em; border-radius:6px; font-family:"SF Mono",Consolas,"Courier New",monospace; font-size:.9em; color:var(--accent-deep); font-weight:700; }
+  .footer { position:fixed; bottom:0; left:0; right:0; height:72px; display:flex; align-items:center; justify-content:space-between; padding:0 2rem; background:rgba(255,255,255,.9); backdrop-filter:blur(16px); border-top:1px solid var(--border); z-index:90; }
+  .footer .label { font-size:1rem; color:var(--text-muted); font-weight:600; }
+  .nav-buttons { display:flex; gap:.6rem; }
+  .nav-buttons button { width:50px; height:50px; border-radius:50%; background:var(--surface); border:1px solid var(--border); color:var(--text); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:1.4rem; transition:all .2s; box-shadow:var(--shadow-sm); }
+  .nav-buttons button:hover:not(:disabled) { background:var(--accent); border-color:var(--accent); color:#fff; transform:translateY(-2px); }
+  .nav-buttons button:disabled { opacity:.35; cursor:not-allowed; }
+  .slide-counter { font-family:"SF Mono",Consolas,monospace; font-size:1.05rem; color:var(--text-soft); background:var(--surface-2); border:1px solid var(--border); padding:.5em 1.1em; border-radius:999px; min-width:92px; text-align:center; font-weight:700; }
+  .eyebrow { display:inline-flex; align-items:center; gap:.65rem; background:var(--accent-soft); color:var(--accent-deep); padding:.55em 1.2em; border-radius:999px; font-size:1rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; margin-bottom:1.3rem; }
+  .eyebrow::before { content:""; width:8px; height:8px; background:var(--accent); border-radius:50%; }
+  .eyebrow.success { background:var(--success-soft); color:#15803d; }
+  .eyebrow.warning { background:var(--warning-soft); color:#b45309; }
+  .eyebrow.danger { background:var(--danger-soft); color:#b91c1c; }
+  .eyebrow.danger::before { background:var(--danger); }
+  @media (max-width:900px) {
+    .grid-2, .grid-3 { grid-template-columns:1fr; }
+    .slide { padding:80px 5vw 100px; }
+    .top-bar { padding:0 1rem; font-size:.85rem; height:56px; }
+    .top-bar .school { font-size:.85rem; }
+    .footer { padding:0 1rem; height:64px; }
+    .footer .label { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="school">Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych</div>
+  <div class="teacher">prowadzący: <strong>Jarosław Okrajek</strong></div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<div class="deck" id="deck">
+
+  <section class="slide title-slide active">
+    <div class="eyebrow">Temat 13 • ASO • Klasa I</div>
+    <h1>Usługi sieciowe w Windows Server</h1>
+    <p class="subtitle">DHCP i DNS – jak serwer przydziela adresy i tłumaczy nazwy na adresy IP.</p>
+    <div class="hint">Nawigacja: <kbd>←</kbd> <kbd>→</kbd> <kbd>space</kbd> &nbsp;•&nbsp; pełny ekran: <kbd>F</kbd></div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Cele lekcji</div>
+    <h2><span class="emoji">🎯</span>Co dziś osiągniemy?</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="icon">📖</div>
+        <h3>Wiedza</h3>
+        <ul>
+          <li>Rola DHCP i DNS w sieci</li>
+          <li>Zakres, dzierżawa, rezerwacja</li>
+          <li>Strefy i rekordy DNS</li>
+          <li>Integracja z Active Directory</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon">🛠️</div>
+        <h3>Umiejętności</h3>
+        <ul>
+          <li>Zainstalujesz rolę DHCP i DNS</li>
+          <li>Skonfigurujesz zakres i rezerwację</li>
+          <li>Utworzysz strefę i rekordy A/CNAME</li>
+          <li>Przetestujesz usługi z klienta</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">DHCP</div>
+    <h2><span class="emoji">📡</span>Czym jest DHCP?</h2>
+    <p style="font-size:clamp(1.2rem,1.7vw,1.4rem); color:var(--text); font-weight:500;">
+      <strong>DHCP</strong> (Dynamic Host Configuration Protocol) to usługa, która <strong>automatycznie przydziela adresy IP</strong> komputerom w sieci.
+    </p>
+    <div class="highlight">
+      <strong>Bez DHCP:</strong> każdy komputer trzeba ręcznie skonfigurować – adres IP, maska, brama, DNS. Przy 100 komputerach to koszmar i źródło błędów.
+    </div>
+    <div class="grid-2" style="margin-top:1.4rem;">
+      <div class="card">
+        <div class="icon">📌</div>
+        <h3>Adres statyczny</h3>
+        <p>Ręcznie wpisany. Używany dla serwerów, drukarek, urządzeń sieciowych. Nie zmienia się.</p>
+      </div>
+      <div class="card success">
+        <div class="icon">🔄</div>
+        <h3>Adres dynamiczny</h3>
+        <p>Przydzielany przez DHCP na czas <strong>dzierżawy</strong> (np. 8 dni). Klient musi go odnowić.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">DHCP – jak działa</div>
+    <h2><span class="emoji">🔁</span>Proces DORA</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="icon">1️⃣</div>
+        <h3>Discover</h3>
+        <p>Klient wysyła broadcast: „Czy jest tu serwer DHCP?"</p>
+      </div>
+      <div class="card">
+        <div class="icon">2️⃣</div>
+        <h3>Offer</h3>
+        <p>Serwer odpowiada: „Mam dla ciebie adres X.X.X.X".</p>
+      </div>
+      <div class="card">
+        <div class="icon">3️⃣</div>
+        <h3>Request</h3>
+        <p>Klient mówi: „Poproszę ten adres".</p>
+      </div>
+      <div class="card success">
+        <div class="icon">4️⃣</div>
+        <h3>Ack</h3>
+        <p>Serwer potwierdza: „Adres jest twój na czas dzierżawy".</p>
+      </div>
+    </div>
+    <div class="highlight warning">
+      <strong>Zapamiętaj:</strong> <strong>DORA</strong> = Discover, Offer, Request, Ack. To cztery kroki, które wykonuje każdy klient przy pobieraniu adresu.
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">DNS</div>
+    <h2><span class="emoji">🌐</span>Czym jest DNS?</h2>
+    <p style="font-size:clamp(1.2rem,1.7vw,1.4rem); color:var(--text); font-weight:500;">
+      <strong>DNS</strong> (Domain Name System) to usługa, która <strong>tłumaczy nazwy na adresy IP</strong>. Dzięki niej wpisujemy <code>serwer.lab.local</code>, a nie <code>192.168.50.10</code>.
+    </p>
+    <div class="highlight">
+      <strong>Bez DNS:</strong> musielibyśmy pamiętać adresy IP wszystkich serwerów. W sieci z Active Directory DNS jest wręcz <strong>niezbędny</strong> – domena AD nie działa bez DNS.
+    </div>
+    <div class="grid-2" style="margin-top:1.4rem;">
+      <div class="card">
+        <div class="icon">➡️</div>
+        <h3>Strefa w przód</h3>
+        <p>Forward Lookup Zone – <strong>nazwa → adres IP</strong>. Najczęściej używana.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⬅️</div>
+        <h3>Strefa w tył</h3>
+        <p>Reverse Lookup Zone – <strong>adres IP → nazwa</strong> (rekord PTR). Do diagnostyki i logów.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">DNS – rekordy</div>
+    <h2><span class="emoji">📇</span>Najważniejsze rekordy DNS</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="icon">🅰️</div>
+        <h3>Rekord A</h3>
+        <p><strong>Host → adres IP.</strong> Np. <code>serwer.lab.local → 192.168.50.10</code>.</p>
+      </div>
+      <div class="card success">
+        <div class="icon">🔗</div>
+        <h3>Rekord CNAME</h3>
+        <p><strong>Alias → inna nazwa.</strong> Np. <code>www.lab.local → serwer.lab.local</code>. Wskazuje na rekord A.</p>
+      </div>
+      <div class="card warning">
+        <div class="icon">↩️</div>
+        <h3>Rekord PTR</h3>
+        <p><strong>Adres IP → nazwa.</strong> Używany w strefie w tył. Do reverse DNS.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📧</div>
+        <h3>Rekord MX</h3>
+        <p><strong>Serwer poczty</strong> dla domeny. Np. <code>lab.local → mail.lab.local</code>.</p>
+      </div>
+    </div>
+    <div class="highlight danger">
+      <strong>Ważne:</strong> <code>CNAME</code> w tej samej strefie <strong>nie może wskazywać na inny <code>CNAME</code></strong> – musi wskazywać na rekord <code>A</code>. To ograniczenie DNS.
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Integracja</div>
+    <h2><span class="emoji">🏢</span>DHCP i DNS w domenie AD</h2>
+    <p style="font-size:clamp(1.2rem,1.7vw,1.4rem); color:var(--text); font-weight:500;">
+      W środowisku <strong>Active Directory</strong> DHCP i DNS współpracują ze sobą:
+    </p>
+    <ul style="margin-top:1rem;">
+      <li><strong>DHCP</strong> przydziela klientom adres IP i <strong>wskazuje serwer DNS</strong> (opcja zakresu).</li>
+      <li><strong>DNS</strong> pozwala klientom znaleźć kontroler domeny i inne usługi.</li>
+      <li>Klient po pobraniu adresu z DHCP <strong>automatycznie rejestruje swoją nazwę w DNS</strong> (dynamiczne aktualizacje).</li>
+      <li>Serwer DHCP w domenie musi być <strong>autoryzowany</strong> – inaczej nie będzie przydzielał adresów.</li>
+    </ul>
+    <div class="highlight success">
+      <strong>Wniosek:</strong> DHCP i DNS to dwie usługi, które razem tworzą fundament każdej sieci opartej o Active Directory.
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">DHCP – praktyka</div>
+    <h2><span class="emoji">⚙️</span>Konfiguracja zakresu DHCP</h2>
+    <div class="terminal">
+      <div class="title-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="title-text">Server Manager → DHCP → New Scope</span>
+      </div>
+      <div><span class="comment"># Nazwa zakresu: Lab-Scope</span></div>
+      <div><span class="comment"># Zakres adresów: 192.168.50.100 – 192.168.50.200</span></div>
+      <div><span class="comment"># Maska: 255.255.255.0 (/24)</span></div>
+      <div><span class="comment"># Dzierżawa: 8 dni</span></div>
+      <div style="margin-top:.6rem;"><span class="comment"># Opcje zakresu:</span></div>
+      <div><span class="out">Router (brama): 192.168.50.10</span></div>
+      <div><span class="out">DNS Server: 192.168.50.10</span></div>
+    </div>
+    <div class="highlight warning">
+      <strong>Zasada:</strong> adresy serwerów, drukarek i urządzeń sieciowych <strong>nie mogą znajdować się w puli DHCP</strong> – muszą być statyczne lub zarezerwowane.
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">DHCP – rezerwacja</div>
+    <h2><span class="emoji">📌</span>Rezerwacja adresu MAC</h2>
+    <p style="font-size:clamp(1.2rem,1.7vw,1.4rem); color:var(--text); font-weight:500;">
+      <strong>Rezerwacja</strong> to stały adres IP przypisany do konkretnego adresu MAC. Klient zawsze dostanie ten sam adres, mimo że korzysta z DHCP.
+    </p>
+    <div class="terminal">
+      <div class="title-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="title-text">Odczyt MAC klienta + rezerwacja</span>
+      </div>
+      <div><span class="prompt">C:\&gt;</span> <span class="cmd">ipconfig /all</span></div>
+      <div><span class="out">Physical Address. . . . . . . . . : 08-00-27-AB-CD-EF</span></div>
+      <div style="margin-top:.6rem;"><span class="comment"># DHCP Manager → Reservations → New Reservation</span></div>
+      <div><span class="comment"># IP: 192.168.50.150</span></div>
+      <div><span class="comment"># MAC: 08-00-27-AB-CD-EF</span></div>
+    </div>
+    <div class="highlight">
+      <strong>Po co rezerwacja:</strong> dla drukarek, kamer, serwerów – urządzeń, które powinny mieć stały adres, ale chcemy nimi zarządzać z DHCP.
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">DNS – praktyka</div>
+    <h2><span class="emoji">🗂️</span>Tworzenie strefy i rekordów</h2>
+    <div class="terminal">
+      <div class="title-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="title-text">DNS Manager → New Zone</span>
+      </div>
+      <div><span class="comment"># Strefa wyszukiwania w przód: lab.local</span></div>
+      <div><span class="comment"># Typ: główna, integrowana z AD</span></div>
+      <div style="margin-top:.6rem;"><span class="comment"># Rekord A:</span></div>
+      <div><span class="out">serwer.lab.local → 192.168.50.10</span></div>
+      <div style="margin-top:.6rem;"><span class="comment"># Rekord CNAME:</span></div>
+      <div><span class="out">www.lab.local → serwer.lab.local</span></div>
+    </div>
+    <div class="highlight success">
+      <strong>Efekt:</strong> klient wpisuje <code>ping serwer.lab.local</code> i widzi odpowiedź z <code>192.168.50.10</code>. Nazwa została przetłumaczona na adres IP.
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Testowanie</div>
+    <h2><span class="emoji">🧪</span>Testowanie z klienta</h2>
+    <div class="terminal">
+      <div class="title-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="title-text">ipconfig + nslookup + ping</span>
+      </div>
+      <div><span class="prompt">C:\&gt;</span> <span class="cmd">ipconfig /release</span></div>
+      <div><span class="prompt">C:\&gt;</span> <span class="cmd">ipconfig /renew</span></div>
+      <div><span class="out">IPv4 Address. . . . . . . . . . . : 192.168.50.101</span></div>
+      <div><span class="out">Default Gateway . . . . . . . . . : 192.168.50.10</span></div>
+      <div><span class="out">DNS Servers . . . . . . . . . . . : 192.168.50.10</span></div>
+      <div style="margin-top:.6rem;"><span class="prompt">C:\&gt;</span> <span class="cmd">nslookup serwer.lab.local</span></div>
+      <div><span class="out">Address: 192.168.50.10</span></div>
+      <div style="margin-top:.6rem;"><span class="prompt">C:\&gt;</span> <span class="cmd">ping www.lab.local</span></div>
+      <div><span class="out">Reply from 192.168.50.10: bytes=32 time&lt;1ms TTL=128</span></div>
+    </div>
+    <div class="highlight">
+      <strong>Kolejność testów:</strong> najpierw <code>ipconfig /all</code> (czy klient dostał adres i DNS), potem <code>nslookup</code> (czy DNS tłumaczy nazwy), na końcu <code>ping</code> (czy jest łączność).
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow danger">Diagnostyka</div>
+    <h2><span class="emoji">🩺</span>Typowe problemy</h2>
+    <div class="grid-2">
+      <div class="card danger">
+        <div class="icon">⚠️</div>
+        <h3>Klient ma adres 169.254.x.x</h3>
+        <p>To APIPA – klient <strong>nie dostał odpowiedzi od DHCP</strong>. Sprawdź: autoryzację serwera, aktywność zakresu, sieć VM.</p>
+      </div>
+      <div class="card danger">
+        <div class="icon">⚠️</div>
+        <h3><code>nslookup</code> nie działa</h3>
+        <p>Klient nie ma ustawionego serwera DNS. Sprawdź <code>ipconfig /all</code> – czy DNS wskazuje na serwer.</p>
+      </div>
+      <div class="card warning">
+        <div class="icon">⚠️</div>
+        <h3>Zmiana w DNS nie działa od razu</h3>
+        <p>Cache DNS. Wykonaj <code>ipconfig /flushdns</code> i sprawdź <code>ipconfig /displaydns</code>.</p>
+      </div>
+      <div class="card warning">
+        <div class="icon">⚠️</div>
+        <h3>Nie można zapisać strefy DNS</h3>
+        <p>Brak uprawnień. Potrzebny administrator domeny lub członkostwo w grupie <code>DnsAdmins</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow danger">Bezpieczeństwo</div>
+    <h2><span class="emoji">🚨</span>Czego nie robić?</h2>
+    <div class="grid-2">
+      <div class="card danger">
+        <div class="icon">❌</div>
+        <h3>Niebezpieczne praktyki</h3>
+        <ul>
+          <li>Uruchamianie DHCP w sieci szkolnej</li>
+          <li>Adresy serwerów w puli DHCP</li>
+          <li>Brak autoryzacji DHCP w domenie</li>
+          <li>Strefa DNS bez uprawnień dla wszystkich</li>
+          <li><code>CNAME</code> wskazujący na <code>CNAME</code></li>
+        </ul>
+      </div>
+      <div class="card success">
+        <div class="icon">✅</div>
+        <h3>Bezpieczne praktyki</h3>
+        <ul>
+          <li>DHCP tylko w sieci izolowanej (VM)</li>
+          <li>Serwery – statyczne lub rezerwacja</li>
+          <li>Autoryzacja DHCP w AD</li>
+          <li>Uprawnienia DNS tylko dla adminów</li>
+          <li><code>CNAME</code> → rekord <code>A</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight danger">
+      <strong>Pamiętaj:</strong> włączony DHCP w sieci szkolnej może <strong>rozdawać błędne adresy</strong> wszystkim komputerom wokół – to poważny incydent sieciowy.
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="eyebrow">Praca domowa</div>
+    <h2><span class="emoji">📝</span>Na następną lekcję</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="icon">📖</div>
+        <h3>Dla wszystkich</h3>
+        <ul>
+          <li>Zapisz 8 pojęć z lekcji</li>
+          <li>DHCP, zakres, dzierżawa, rezerwacja</li>
+          <li>DNS, strefa, rekord A, CNAME</li>
+          <li>Do każdego dopisz definicję i przykład</li>
+        </ul>
+      </div>
+      <div class="card warning">
+        <div class="icon">🔍</div>
+        <h3>Dla chętnych (na plus)</h3>
+        <ul>
+          <li>Sprawdź <code>nslookup -type=CNAME www.lab.local</code></li>
+          <li>Wyjaśnij, dlaczego CNAME nie może wskazywać na CNAME</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide title-slide">
+    <div class="eyebrow success">Koniec Tematu 13</div>
+    <h1>Do zobaczenia na Temacie 14</h1>
+    <p class="subtitle">Projekt końcowy – laboratorium dwusystemowe: Linux + Windows w jednej sieci.</p>
+  </section>
+
+</div>
+
+<div class="footer">
+  <div class="label">ASO • Temat 13 • Klasa I • ZS Piotrkowice Małe</div>
+  <div class="nav-buttons">
+    <button id="prevBtn" aria-label="Poprzedni slajd">←</button>
+    <button id="nextBtn" aria-label="Następny slajd">→</button>
+  </div>
+  <div class="slide-counter" id="counter">1 / 16</div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const progress = document.getElementById('progress');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let current = 0;
+  function show(index) {
+    if (index < 0) index = 0;
+    if (index >= slides.length) index = slides.length - 1;
+    slides[current].classList.remove('active');
+    current = index;
+    slides[current].classList.add('active');
+    slides[current].scrollTop = 0;
+    updateUI();
+  }
+  function updateUI() {
+    const pct = ((current + 1) / slides.length) * 100;
+    progress.style.width = pct + '%';
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+  }
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+  document.addEventListener('keydown', (e) => {
+    switch (e.key) {
+      case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home': e.preventDefault(); show(0); break;
+      case 'End': e.preventDefault(); show(slides.length - 1); break;
+      case 'f': case 'F':
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+        break;
+    }
+  });
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 60) { dx < 0 ? next() : prev(); }
+  });
+  updateUI();
+</script>
+</body>
+</html>
