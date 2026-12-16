@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASO – Temat 13 – Konspekt lekcji</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif; background:#f1f5f9; color:#0f172a; line-height:1.6; padding:2rem 1rem 8rem; }
+  .container { max-width:1000px; margin:0 auto; background:#fff; padding:2.5rem 3rem; border-radius:14px; box-shadow:0 6px 30px rgba(15,23,42,.08); }
+  .school-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1.5rem; padding:1rem 1.3rem; background:linear-gradient(90deg,#e0f2fe 0%,#f0f9ff 100%); border-left:5px solid #0369a1; border-radius:8px; margin-bottom:1.8rem; font-size:.95rem; }
+  .school-header .school-name { font-weight:700; color:#0c4a6e; line-height:1.3; }
+  .school-header .school-name small { display:block; font-weight:400; color:#475569; font-size:.85rem; margin-top:.15rem; }
+  .school-header .teacher { text-align:right; color:#334155; white-space:nowrap; }
+  .school-header .teacher strong { color:#0c4a6e; }
+  header.doc-header { border-bottom:3px solid #38bdf8; padding-bottom:1rem; margin-bottom:2rem; }
+  header.doc-header .badge { display:inline-block; background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; padding:.25em .8em; border-radius:999px; font-size:.85rem; margin-bottom:.6rem; font-weight:700; }
+  h1 { font-size:1.85rem; color:#0f172a; line-height:1.2; margin-bottom:.4rem; font-weight:800; }
+  header.doc-header p.sub { color:#64748b; font-size:1rem; }
+  h2 { font-size:1.35rem; color:#0369a1; margin:2rem 0 1rem; padding-bottom:.4rem; border-bottom:2px solid #e0f2fe; font-weight:800; }
+  h3 { font-size:1.05rem; color:#0f172a; margin:1.2rem 0 .6rem; font-weight:700; }
+  table { width:100%; border-collapse:collapse; margin:.8rem 0 1.2rem; font-size:.95rem; }
+  th, td { padding:.65em .9em; text-align:left; border-bottom:1px solid #e2e8f0; vertical-align:top; }
+  th { background:#f0f9ff; color:#0369a1; font-weight:700; }
+  ul, ol { padding-left:1.5em; margin:.5rem 0 1rem; }
+  li { margin-bottom:.4rem; }
+  .meta-table td:first-child { width:200px; font-weight:700; color:#334155; background:#f8fafc; }
+  .info { background:#f0f9ff; border-left:4px solid #38bdf8; padding:.9em 1.2em; border-radius:6px; margin:1rem 0; font-size:.95rem; color:#0c4a6e; }
+  .goal { background:#f0fdf4; border-left:4px solid #22c55e; padding:1em 1.3em; border-radius:6px; margin:1rem 0; }
+  .goal ol { margin:.4rem 0 0 1.2rem; }
+  .warning { background:#fffbeb; border-left:4px solid #f59e0b; padding:.9em 1.2em; border-radius:6px; margin:1rem 0; font-size:.95rem; color:#78350f; }
+  .warning strong { color:#92400e; }
+  .danger { background:#fef2f2; border-left:4px solid #ef4444; padding:.9em 1.2em; border-radius:6px; margin:1rem 0; font-size:.95rem; color:#7f1d1d; }
+  .danger strong { color:#b91c1c; }
+  code { background:#f1f5f9; border:1px solid #e2e8f0; padding:.1em .4em; border-radius:4px; font-family:Consolas,"SF Mono",monospace; font-size:.9em; color:#0369a1; font-weight:600; }
+  .doc-footer { margin-top:2.5rem; padding-top:1rem; border-top:1px solid #e2e8f0; text-align:center; color:#94a3b8; font-size:.85rem; line-height:1.5; }
+  .cheatsheet-table { font-size:.92rem; border:1px solid #e2e8f0; border-radius:8px; overflow:hidden; }
+  .cheatsheet-table th { background:#0c4a6e; color:#fff; font-weight:700; }
+  .cheatsheet-table td:first-child { background:#f8fafc; font-family:Consolas,"SF Mono",monospace; color:#0369a1; font-weight:700; width:35%; white-space:nowrap; }
+  .action-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(15,23,42,.94); backdrop-filter:blur(10px); border-top:1px solid rgba(56,189,248,.3); padding:.9rem 1.5rem; display:flex; justify-content:center; align-items:center; gap:.7rem; z-index:999; box-shadow:0 -4px 20px rgba(0,0,0,.25); flex-wrap:wrap; }
+  .action-bar button { font-family:inherit; font-size:.95rem; padding:.7em 1.35em; border-radius:8px; cursor:pointer; border:1px solid transparent; font-weight:700; display:inline-flex; align-items:center; gap:.5rem; white-space:nowrap; }
+  .btn-pdf { background:linear-gradient(135deg,#22c55e,#16a34a); color:#fff; box-shadow:0 4px 14px rgba(34,197,94,.45); font-size:1rem; padding:.75em 1.6em; }
+  .btn-print { background:rgba(56,189,248,.15); color:#7dd3fc; border-color:rgba(56,189,248,.4); }
+  .action-bar .hint { color:#94a3b8; font-size:.8rem; flex-basis:100%; text-align:center; }
+  @media print {
+    body { background:#fff; padding:0; }
+    .container { box-shadow:none; border-radius:0; padding:1cm; max-width:none; }
+    h2 { page-break-after:avoid; }
+    table { page-break-inside:avoid; }
+    .school-header, .info, .goal, .warning, .danger { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .cheatsheet-table th { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .action-bar { display:none !important; }
+  }
+  @media (max-width:700px) {
+    .container { padding:1.5rem 1.2rem 8rem; }
+    h1 { font-size:1.4rem; }
+    .meta-table td:first-child { width:130px; }
+    .school-header { flex-direction:column; align-items:flex-start; }
+    .school-header .teacher { text-align:left; white-space:nowrap; }
+    .action-bar button { font-size:.85rem; padding:.6em 1em; }
+    .action-bar .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="school-header">
+    <div class="school-name">
+      Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych
+      <small>Technikum Informatyczne</small>
+    </div>
+    <div class="teacher">prowadzący: <strong>Jarosław Okrajek</strong></div>
+  </div>
+
+  <header class="doc-header">
+    <div class="badge">ASO • Klasa I • Temat 13</div>
+    <h1>Usługi sieciowe w Windows Server – DHCP i DNS</h1>
+    <p class="sub">Konspekt lekcji • 4 × 45 minut (180 min)</p>
+  </header>
+
+  <h2>1. Metryczka</h2>
+  <table class="meta-table">
+    <tr><td>Przedmiot</td><td>ASO – Administracja Systemami Operacyjnymi</td></tr>
+    <tr><td>Klasa</td><td>I Technikum Informatyczne</td></tr>
+    <tr><td>Prowadzący</td><td>Jarosław Okrajek</td></tr>
+    <tr><td>Czas</td><td>4 × 45 minut (180 min)</td></tr>
+    <tr><td>Temat</td><td>Usługi sieciowe w Windows Server – DHCP i DNS</td></tr>
+    <tr><td>Forma</td><td>Zajęcia praktyczne (laboratorium)</td></tr>
+    <tr><td>Metody</td><td>Pokaz nauczyciela, ćwiczenie praktyczne, praca samodzielna, dyskusja, praca w parach</td></tr>
+    <tr><td>Powiązanie z Tematami 11–12</td><td>Uczeń ma zainstalowany Windows Server w VM, zna Server Manager, role i funkcje oraz podstawy Active Directory (domena, kontroler domeny, konta AD)</td></tr>
+  </table>
+
+  <h2>2. Cele operacyjne</h2>
+  <div class="goal">
+    <strong>Uczeń po lekcji potrafi:</strong>
+    <ol>
+      <li>Wyjaśnić, czym jest usługa <strong>DHCP</strong> i jakie zadania wykonuje w sieci.</li>
+      <li>Wyjaśnić, czym jest usługa <strong>DNS</strong> i dlaczego jest niezbędna do działania sieci.</li>
+      <li>Zainstalować rolę DHCP w Windows Server (<code>Add Roles and Features</code>).</li>
+      <li>Skonfigurować zakres DHCP (scope), pulę adresów, dzierżawę i opcje zakresu (brama, DNS).</li>
+      <li>Utworzyć rezerwację DHCP dla wybranego adresu MAC.</li>
+      <li>Zainstalować rolę DNS w Windows Server.</li>
+      <li>Utworzyć strefę wyszukiwania w przód i w tył oraz rekordy <code>A</code> i <code>CNAME</code>.</li>
+      <li>Przetestować działanie DHCP i DNS z poziomu klienta (<code>ipconfig /all</code>, <code>nslookup</code>, <code>ping</code>).</li>
+      <li>Wyjaśnić różnicę między adresem statycznym a dzierżawionym oraz między rekordem <code>A</code> a <code>CNAME</code>.</li>
+      <li>Wskazać typowe błędy konfiguracji DHCP/DNS i sposoby ich diagnozowania.</li>
+    </ol>
+  </div>
+
+  <h2>3. Środki dydaktyczne</h2>
+  <ul>
+    <li>Komputery uczniowskie z VirtualBox i VM <code>Windows-Lab</code> (Windows Server 2022/2025) oraz VM klienta (Windows 10/11 lub Ubuntu).</li>
+    <li>Rzutnik / tablica multimedialna.</li>
+    <li>Prezentacja – Temat 13 (osobny plik HTML).</li>
+    <li>Karta pracy – Temat 13 (osobny plik HTML, edytowalna + eksport do PDF).</li>
+    <li>Ściągawka „DHCP i DNS – 12 poleceń i pojęć" – do wydruku.</li>
+    <li>Zeszyt przedmiotowy.</li>
+  </ul>
+
+  <div class="warning">
+    <strong>Uwaga o środowisku:</strong> pracujemy wyłącznie w maszynach wirtualnych w sieci izolowanej (tryb <em>Internal Network</em> lub <em>Host-only</em>). Nie konfigurujemy DHCP/DNS w sieci szkolnej – groziłoby to konfliktem adresów i zakłóceniem pracy innych stanowisk.
+  </div>
+
+  <h2>4. Przebieg lekcji</h2>
+
+  <h3>Lekcja 1 (45 min) – Wprowadzenie teoretyczne i instalacja ról</h3>
+  <table>
+    <thead><tr><th style="width:70px;">Czas</th><th>Czynność</th><th style="width:220px;">Uwagi</th></tr></thead>
+    <tbody>
+      <tr><td>3 min</td><td>Powitanie, sprawdzenie obecności, zapisanie tematu</td><td>—</td></tr>
+      <tr><td>5 min</td><td>Powtórzenie Tematu 12: domena, kontroler domeny, konto w AD – quiz ustny</td><td>Pytania kierowane do klasy</td></tr>
+      <tr><td>7 min</td><td><strong>DHCP – po co?</strong> Adres statyczny vs dynamiczny, dzierżawa, DORA (Discover, Offer, Request, Ack)</td><td>Slajdy 3–5 prezentacji</td></tr>
+      <tr><td>7 min</td><td><strong>DNS – po co?</strong> Rozwiązywanie nazw na adresy IP, strefy, rekordy A, CNAME, MX, PTR</td><td>Slajdy 6–8</td></tr>
+      <tr><td>5 min</td><td>Rola DHCP i DNS w domenie AD – integracja, dynamiczne aktualizacje DNS</td><td>Slajd 9</td></tr>
+      <tr><td>10 min</td><td>Pokaz: instalacja roli DHCP (<code>Server Manager → Add Roles and Features</code>)</td><td>Rzutnik, wolne tempo</td></tr>
+      <tr><td>8 min</td><td>Uczniowie instalują rolę DHCP na swoich VM</td><td>Karta pracy – Zad. 1</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Lekcja 2 (45 min) – Konfiguracja DHCP</h3>
+  <table>
+    <thead><tr><th style="width:70px;">Czas</th><th>Czynność</th><th style="width:220px;">Uwagi</th></tr></thead>
+    <tbody>
+      <tr><td>3 min</td><td>Przypomnienie: co to jest zakres (scope), pula adresów, dzierżawa</td><td>—</td></tr>
+      <tr><td>7 min</td><td>Pokaz: <code>DHCP Manager → New Scope</code> – nazwa, zakres adresów, maska, wykluczenia, czas dzierżawy</td><td>Rzutnik</td></tr>
+      <tr><td>8 min</td><td>Uczniowie tworzą zakres DHCP (np. <code>192.168.50.100–192.168.50.200</code>)</td><td>Karta pracy – Zad. 2</td></tr>
+      <tr><td>6 min</td><td>Pokaz: opcje zakresu – brama domyślna (Router), serwer DNS, serwer WINS (pominięty)</td><td>Wyjaśnić, że opcje są przekazywane klientom</td></tr>
+      <tr><td>7 min</td><td>Uczniowie konfigurują opcje zakresu (brama = IP serwera, DNS = IP serwera)</td><td>Karta pracy – Zad. 3</td></tr>
+      <tr><td>5 min</td><td>Pokaz: rezerwacja DHCP – adres MAC → stały adres IP</td><td>—</td></tr>
+      <tr><td>6 min</td><td>Uczniowie tworzą rezerwację dla klienta (odczyt MAC z <code>ipconfig /all</code>)</td><td>Karta pracy – Zad. 4</td></tr>
+      <tr><td>3 min</td><td>Pokaz: autoryzacja serwera DHCP w AD (<code>Authorize</code>)</td><td>Wyjaśnić, dlaczego to ważne w domenie</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Lekcja 3 (45 min) – Instalacja i konfiguracja DNS</h3>
+  <table>
+    <thead><tr><th style="width:70px;">Czas</th><th>Czynność</th><th style="width:220px;">Uwagi</th></tr></thead>
+    <tbody>
+      <tr><td>3 min</td><td>Przypomnienie: strefa wyszukiwania w przód i w tył, rekordy</td><td>—</td></tr>
+      <tr><td>7 min</td><td>Pokaz: instalacja roli DNS (<code>Add Roles and Features</code>)</td><td>Rzutnik</td></tr>
+      <tr><td>6 min</td><td>Uczniowie instalują rolę DNS</td><td>Karta pracy – Zad. 5</td></tr>
+      <tr><td>6 min</td><td>Pokaz: tworzenie strefy wyszukiwania w przód (<code>Forward Lookup Zone</code>) – np. <code>lab.local</code></td><td>Wyjaśnić typ strefy (główna, integrowana z AD)</td></tr>
+      <tr><td>7 min</td><td>Uczniowie tworzą strefę <code>lab.local</code></td><td>Karta pracy – Zad. 6</td></tr>
+      <tr><td>5 min</td><td>Pokaz: dodawanie rekordu <code>A</code> (host → IP) i <code>CNAME</code> (alias → host)</td><td>—</td></tr>
+      <tr><td>7 min</td><td>Uczniowie dodają rekord <code>A</code> dla <code>serwer.lab.local</code> i <code>CNAME</code> dla <code>www.lab.local</code></td><td>Karta pracy – Zad. 7</td></tr>
+      <tr><td>4 min</td><td>Pokaz: strefa wyszukiwania w tył (<code>Reverse Lookup Zone</code>) i rekord <code>PTR</code></td><td>Krótko – opcjonalnie</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Lekcja 4 (45 min) – Testowanie, diagnostyka i podsumowanie</h3>
+  <table>
+    <thead><tr><th style="width:70px;">Czas</th><th>Czynność</th><th style="width:220px;">Uwagi</th></tr></thead>
+    <tbody>
+      <tr><td>3 min</td><td>Przypomnienie: co powinno działać po lekcjach 1–3</td><td>—</td></tr>
+      <tr><td>5 min</td><td>Pokaz: konfiguracja klienta – <code>ipconfig /release</code>, <code>ipconfig /renew</code>, <code>ipconfig /all</code></td><td>Rzutnik</td></tr>
+      <tr><td>7 min</td><td>Uczniowie przełączają klienta na DHCP, pobierają adres, sprawdzają <code>ipconfig /all</code></td><td>Karta pracy – Zad. 8</td></tr>
+      <tr><td>5 min</td><td>Pokaz: <code>nslookup serwer.lab.local</code>, <code>nslookup www.lab.local</code>, <code>ping serwer.lab.local</code></td><td>—</td></tr>
+      <tr><td>7 min</td><td>Uczniowie testują DNS z klienta, zapisują wyniki</td><td>Karta pracy – Zad. 9</td></tr>
+      <tr><td>5 min</td><td>Pokaz: diagnostyka – <code>ipconfig /flushdns</code>, <code>ipconfig /displaydns</code>, logi DHCP w <code>Event Viewer</code></td><td>—</td></tr>
+      <tr><td>5 min</td><td>Uczniowie wykonują <code>ipconfig /flushdns</code> i sprawdzają logi DHCP</td><td>Karta pracy – Zad. 10</td></tr>
+      <tr><td>5 min</td><td>Dyskusja: „Co się stanie, gdy DHCP nie działa? Jak to rozpoznać?"</td><td>Pytania otwarte</td></tr>
+      <tr><td>3 min</td><td>Zadanie domowe i pożegnanie</td><td>patrz niżej</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Zadanie domowe</h2>
+  <div class="info">
+    <strong>Dla wszystkich:</strong> w zeszycie zapisz tabelę 8 pojęć z lekcji: DHCP, zakres, dzierżawa, rezerwacja, DNS, strefa wyszukiwania w przód, rekord A, rekord CNAME. Dla każdego pojęcia napisz definicję i podaj jeden przykład użycia.<br><br>
+    <strong>Dla chętnych (na plus):</strong> sprawdź w <code>nslookup</code> różnicę między zapytaniem o rekord <code>A</code> a <code>CNAME</code> (<code>nslookup -type=CNAME www.lab.local</code>). Wyjaśnij w 2–3 zdaniach, dlaczego <code>CNAME</code> nie może wskazywać na inny <code>CNAME</code> w tej samej strefie. Na następnej lekcji krótko omówimy to zjawisko.
+  </div>
+
+  <h2>6. Kryteria oceny (ocena kształtująca)</h2>
+  <ul>
+    <li>Poprawna instalacja roli DHCP i DNS.</li>
+    <li>Utworzenie zakresu DHCP z poprawnymi parametrami (pula, maska, dzierżawa).</li>
+    <li>Skonfigurowanie opcji zakresu (brama, DNS).</li>
+    <li>Utworzenie rezerwacji DHCP dla adresu MAC.</li>
+    <li>Utworzenie strefy wyszukiwania w przód i rekordów <code>A</code> oraz <code>CNAME</code>.</li>
+    <li>Pobranie adresu z DHCP przez klienta (<code>ipconfig /renew</code>).</li>
+    <li>Poprawne przetestowanie DNS (<code>nslookup</code>, <code>ping</code>).</li>
+    <li>Uzupełniona karta pracy – Temat 13.</li>
+    <li>Aktywność w dyskusji o diagnostyce sieci.</li>
+  </ul>
+
+  <h2>7. Przewidywane trudności i sposoby radzenia sobie</h2>
+  <table>
+    <thead><tr><th>Problem</th><th style="width:55%;">Rozwiązanie</th></tr></thead>
+    <tbody>
+      <tr><td>Uczeń nie może pobrać adresu z DHCP – klient ma adres <code>169.254.x.x</code> (APIPA)</td><td>Wyjaśnić: to znak, że klient nie dostał odpowiedzi od DHCP. Sprawdzić, czy serwer DHCP jest autoryzowany, czy zakres jest aktywny, czy VM są w tej samej sieci wirtualnej</td></tr>
+      <tr><td>Uczeń myli zakres DHCP z pulą adresów statycznych</td><td>Wyjaśnić: zakres to pula adresów, które serwer może przydzielać; adresy statyczne (np. serwera) muszą być poza zakresem lub zarezerwowane</td></tr>
+      <tr><td>Uczeń konfiguruje DHCP w sieci szkolnej zamiast w VM</td><td>Zdecydowanie zatrzymać – wyjaśnić ryzyko konfliktu adresów. Pracujemy tylko w sieci izolowanej</td></tr>
+      <tr><td>Uczeń nie widzi nowej strefy DNS na kliencie</td><td>Wyjaśnić: klient musi mieć ustawiony serwer DNS na adres IP serwera. Sprawdzić <code>ipconfig /all</code> i ewentualnie <code>ipconfig /flushdns</code></td></tr>
+      <tr><td>Uczeń dziwi się, że <code>nslookup</code> zwraca inny wynik niż <code>ping</code></td><td>Wyjaśnić: <code>nslookup</code> pyta serwer DNS, <code>ping</code> korzysta z resolvera systemowego i cache. Sprawdzić <code>ipconfig /displaydns</code></td></tr>
+      <tr><td>Uczeń tworzy rekord <code>CNAME</code> wskazujący na <code>CNAME</code></td><td>Wyjaśnić: w tej samej strefie <code>CNAME</code> nie może wskazywać na inny <code>CNAME</code> – to ograniczenie DNS. Wskazujemy na rekord <code>A</code></td></tr>
+      <tr><td>Uczeń nie może zapisać zmian w DNS – brak uprawnień</td><td>Wyjaśnić: zmiany w DNS wymagają uprawnień administratora domeny lub członkostwa w grupie <code>DnsAdmins</code></td></tr>
+      <tr><td>Kilku uczniów skończy szybciej</td><td>Zadanie dodatkowe – utworzenie strefy wyszukiwania w tył i rekordu <code>PTR</code>, konfiguracja drugiego zakresu DHCP, <code>nslookup -type=MX</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. Praca domowa dla nauczyciela (przygotowanie)</h2>
+  <ul>
+    <li>Sprawdzić, że VM <code>Windows-Lab</code> na wszystkich stanowiskach uruchamia się poprawnie i ma skonfigurowaną sieć izolowaną (Internal Network / Host-only).</li>
+    <li>Przygotować jeden komputer referencyjny na rzutnik – Server Manager otwarty, zalogowany jako administrator.</li>
+    <li>Sprawdzić, że na VM nie ma już zainstalowanej roli DHCP/DNS (świeży stan) lub przygotować migawkę (snapshot) do przywrócenia.</li>
+    <li>Przygotować VM klienta (Windows 10/11 lub Ubuntu) w tej samej sieci izolowanej.</li>
+    <li>Wydrukować <strong>ściągawkę „DHCP i DNS – 12 poleceń i pojęć"</strong>.</li>
+    <li>Mieć pod ręką plan awaryjny: jeśli DHCP nie działa, uczniowie mogą tymczasowo ustawić adres statyczny, żeby dokończyć ćwiczenia DNS.</li>
+    <li>Przygotować przykładowy adres MAC klienta do rezerwacji (np. z <code>ipconfig /all</code> na VM klienta).</li>
+  </ul>
+
+  <h2>9. Uwagi dla nauczyciela</h2>
+  <ul>
+    <li><strong>Tylko sieć izolowana</strong> – wszystkie operacje DHCP/DNS wykonujemy wyłącznie w sieci wirtualnej. Nigdy nie uruchamiamy DHCP w sieci szkolnej.</li>
+    <li><strong>DHCP wymaga autoryzacji w domenie</strong> – w środowisku AD serwer DHCP musi być autoryzowany, inaczej nie będzie przydzielał adresów. To ważna lekcja o bezpieczeństwie.</li>
+    <li><strong>Zakres a adresy statyczne</strong> – podkreślić, że adresy serwerów, drukarek i urządzeń sieciowych powinny być statyczne lub rezerwowane, a nie przydzielane dynamicznie.</li>
+    <li><strong>DNS to fundament</strong> – bez DNS nie działa Active Directory. Uczniowie powinni zrozumieć, że domena AD jest silnie związana z DNS.</li>
+    <li><strong>Rekord A vs CNAME</strong> – <code>A</code> wskazuje na adres IP, <code>CNAME</code> na inną nazwę. <code>CNAME</code> jest aliasem – nie może wskazywać na inny <code>CNAME</code> w tej samej strefie.</li>
+    <li><strong>Dzierżawa DHCP</strong> – wyjaśnić, że adres jest przydzielany na czas określony (np. 8 dni) i klient musi go odnowić. To podstawa działania DHCP.</li>
+    <li><strong>Diagnostyka</strong> – nauczyć uczniów, że przy problemach sieciowych pierwsze kroki to <code>ipconfig /all</code>, <code>ping</code>, <code>nslookup</code>, <code>ipconfig /flushdns</code>.</li>
+    <li><strong>Tempo</strong> – materiał jest gęsty. Jeśli klasa pracuje wolniej, można ograniczyć strefę wyszukiwania w tył (<code>PTR</code>) do pokazu nauczyciela.</li>
+    <li><strong>Praca w parach</strong> – jeden konfiguruje serwer, drugi klienta. Zamiana ról po każdej lekcji.</li>
+    <li><strong>Uczniowie, którzy skończą wcześniej</strong> – pomoc koledze lub zadanie dodatkowe (strefa <code>PTR</code>, drugi zakres DHCP, <code>nslookup -type=MX</code>).</li>
+    <li><strong>Podsumowanie na koniec</strong> – pokazać uczniom, że DHCP i DNS to dwie usługi, które razem tworzą podstawę każdej sieci: DHCP przydziela adresy, DNS tłumaczy nazwy na adresy.</li>
+  </ul>
+
+  <h2>10. Ściągawka dla uczniów – DHCP i DNS</h2>
+
+  <h3>Polecenia (klient i serwer)</h3>
+  <table class="cheatsheet-table">
+    <thead><tr><th>Polecenie</th><th>Co robi</th></tr></thead>
+    <tbody>
+      <tr><td>ipconfig /all</td><td>Pełna konfiguracja sieci klienta (IP, MAC, DNS, DHCP)</td></tr>
+      <tr><td>ipconfig /release</td><td>Zwalnia dzierżawę DHCP</td></tr>
+      <tr><td>ipconfig /renew</td><td>Pobiera nowy adres z DHCP</td></tr>
+      <tr><td>ipconfig /flushdns</td><td>Czyści lokalny cache DNS</td></tr>
+      <tr><td>ipconfig /displaydns</td><td>Pokazuje zawartość cache DNS</td></tr>
+      <tr><td>nslookup &lt;nazwa&gt;</td><td>Pyta serwer DNS o adres nazwy</td></tr>
+      <tr><td>nslookup -type=CNAME &lt;nazwa&gt;</td><td>Pyta o rekord CNAME</td></tr>
+      <tr><td>nslookup -type=PTR &lt;IP&gt;</td><td>Pyta o rekord PTR (reverse DNS)</td></tr>
+      <tr><td>ping &lt;nazwa&gt;</td><td>Testuje łączność i rozwiązywanie nazw</td></tr>
+      <tr><td>Add Roles and Features</td><td>Instalacja roli DHCP lub DNS (Server Manager)</td></tr>
+      <tr><td>DHCP Manager → New Scope</td><td>Tworzenie zakresu DHCP</td></tr>
+      <tr><td>DNS Manager → New Zone</td><td>Tworzenie strefy DNS</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Pojęcia</h3>
+  <table class="cheatsheet-table">
+    <thead><tr><th>Pojęcie</th><th>Znaczenie</th></tr></thead>
+    <tbody>
+      <tr><td>DHCP</td><td>Dynamic Host Configuration Protocol – automatyczne przydzielanie adresów IP</td></tr>
+      <tr><td>Zakres (scope)</td><td>Pula adresów, które serwer DHCP może przydzielać</td></tr>
+      <tr><td>Dzierżawa (lease)</td><td>Czas, na jaki klient otrzymuje adres IP</td></tr>
+      <tr><td>Rezerwacja</td><td>Stały adres IP przypisany do adresu MAC klienta</td></tr>
+      <tr><td>DORA</td><td>Discover, Offer, Request, Ack – cztery kroki DHCP</td></tr>
+      <tr><td>DNS</td><td>Domain Name System – tłumaczenie nazw na adresy IP</td></tr>
+      <tr><td>Strefa w przód</td><td>Forward Lookup Zone – nazwa → adres IP</td></tr>
+      <tr><td>Strefa w tył</td><td>Reverse Lookup Zone – adres IP → nazwa (rekord PTR)</td></tr>
+      <tr><td>Rekord A</td><td>Host → adres IP</td></tr>
+      <tr><td>Rekord CNAME</td><td>Alias → inna nazwa (wskazuje na rekord A)</td></tr>
+      <tr><td>Rekord PTR</td><td>Adres IP → nazwa (reverse DNS)</td></tr>
+      <tr><td>Rekord MX</td><td>Serwer poczty dla domeny</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Typowe problemy i szybka diagnostyka</h3>
+  <table class="cheatsheet-table">
+    <thead><tr><th>Objaw</th><th>Co sprawdzić</th></tr></thead>
+    <tbody>
+      <tr><td>Klient ma adres 169.254.x.x (APIPA)</td><td>Brak odpowiedzi DHCP – sprawdź autoryzację, aktywność zakresu, sieć VM</td></tr>
+      <tr><td><code>nslookup</code> nie działa</td><td>Czy klient ma ustawiony serwer DNS na IP serwera? <code>ipconfig /all</code></td></tr>
+      <tr><td>Zmiana w DNS nie działa od razu</td><td>Cache – <code>ipconfig /flushdns</code>, sprawdź <code>ipconfig /displaydns</code></td></tr>
+      <tr><td>Nie można zapisać strefy DNS</td><td>Uprawnienia – administrator domeny lub grupa <code>DnsAdmins</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>11. Szybki plan „B" – gdy brakuje czasu</h2>
+  <p>Jeśli klasa pracuje wolniej i materiał się nie domyka:</p>
+  <ul>
+    <li><strong>Priorytet: Zad. 2–4</strong> (zakres DHCP, opcje, rezerwacja) oraz <strong>Zad. 6–7</strong> (strefa DNS, rekordy A i CNAME).</li>
+    <li><strong>Zadanie 8–9</strong> (testowanie klienta) – pokaz nauczyciela, uczniowie tylko zapisują wyniki.</li>
+    <li><strong>Zadanie 10</strong> (logi, <code>flushdns</code>) – pokaz nauczyciela.</li>
+    <li>Strefę wyszukiwania w tył (<code>PTR</code>) można pominąć lub przenieść na kolejną lekcję.</li>
+  </ul>
+  <div class="danger">
+    <strong>W żadnym wypadku nie pomijamy</strong> wyjaśnienia roli DHCP i DNS oraz różnicy między adresem statycznym a dzierżawionym – to sedno lekcji.
+  </div>
+
+  <h2>12. Powiązanie z kolejnymi tematami</h2>
+  <p>Po Temacie 13 uczeń:</p>
+  <ul>
+    <li>potrafi skonfigurować podstawową usługę DHCP w Windows Server,</li>
+    <li>potrafi skonfigurować strefę DNS i rekordy A oraz CNAME,</li>
+    <li>rozumie, jak klient pobiera adres i jak rozwiązuje nazwy,</li>
+    <li>potrafi zdiagnozować typowe problemy z DHCP i DNS,</li>
+    <li>wie, dlaczego DHCP i DNS są fundamentem sieci opartej o Active Directory.</li>
+  </ul>
+  <div class="info">
+    <strong>Kolejny temat (Temat 14):</strong> „Projekt końcowy – laboratorium dwusystemowe" – uczeń samodzielnie buduje VM Linux (konta, uprawnienia, konfiguracja sieci) + VM Windows Server (podstawy, konto w domenie), test łączności między VM, prosty skrypt automatyzujący, dokumentacja projektu.
+  </div>
+
+  <div class="doc-footer">
+    Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych • Technikum Informatyczne<br>
+    ASO – Administracja Systemami Operacyjnymi • prowadzący: Jarosław Okrajek
+  </div>
+
+</div>
+
+<div class="action-bar">
+  <button type="button" class="btn-pdf" id="btnPdf">📄 Zapisz do PDF</button>
+  <button type="button" class="btn-print" id="btnPrint">🖨 Drukuj</button>
+  <span class="hint">Przycisk „Zapisz do PDF" otworzy okno druku – w polu drukarki wybierz „Zapisz jako PDF".</span>
+</div>
+
+<script>
+  const btnPdf = document.getElementById('btnPdf');
+  const btnPrint = document.getElementById('btnPrint');
+  btnPdf.addEventListener('click', () => { if (!confirm('Otworzy się okno druku. Wybierz „Zapisz jako PDF". Kontynuować?')) return; setTimeout(() => window.print(), 100); });
+  btnPrint.addEventListener('click', () => window.print());
+</script>
+</body>
+</html>

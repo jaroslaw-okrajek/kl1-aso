@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASO – Temat 13 – Podsumowanie lekcji</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif; background:#f1f5f9; color:#0f172a; line-height:1.55; padding:2rem 1rem 8rem; }
+  .container { max-width:1000px; margin:0 auto; background:#fff; padding:2.5rem 3rem; border-radius:14px; box-shadow:0 6px 30px rgba(15,23,42,.08); }
+  .school-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1.5rem; padding:.9rem 1.2rem; background:linear-gradient(90deg,#e0f2fe 0%,#f0f9ff 100%); border-left:5px solid #0369a1; border-radius:8px; margin-bottom:1.6rem; font-size:.9rem; }
+  .school-header .school-name { font-weight:700; color:#0c4a6e; line-height:1.3; }
+  .school-header .school-name small { display:block; font-weight:400; color:#475569; font-size:.82rem; margin-top:.15rem; }
+  .school-header .teacher { text-align:right; color:#334155; white-space:nowrap; }
+  .school-header .teacher strong { color:#0c4a6e; }
+  header.doc-header { border-bottom:3px solid #0ea5e9; padding-bottom:1rem; margin-bottom:1.5rem; }
+  header.doc-header .badge { display:inline-block; background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; padding:.25em .8em; border-radius:999px; font-size:.85rem; margin-bottom:.6rem; font-weight:700; }
+  h1 { font-size:1.7rem; line-height:1.2; margin-bottom:.4rem; color:#0f172a; font-weight:800; }
+  .lead { background:#f0f9ff; border-left:4px solid #38bdf8; border-radius:8px; padding:1rem 1.3rem; margin-bottom:1.8rem; font-size:.97rem; color:#0c4a6e; line-height:1.55; }
+  .lead strong { color:#0369a1; }
+  h2 { font-size:1.3rem; color:#0369a1; margin:2rem 0 1rem; padding-bottom:.4rem; border-bottom:2px solid #e0f2fe; font-weight:800; }
+  h3 { font-size:1.05rem; color:#0f172a; margin:1.2rem 0 .6rem; font-weight:700; }
+  p, li { font-size:.97rem; }
+  ul, ol { padding-left:1.4em; margin:.6rem 0; }
+  li { margin-bottom:.35rem; }
+  table { width:100%; border-collapse:collapse; margin:.7rem 0; font-size:.93rem; }
+  th, td { padding:.55em .8em; border:1px solid #e2e8f0; text-align:left; vertical-align:top; }
+  th { background:#f0f9ff; color:#0369a1; font-weight:700; }
+  td.center { text-align:center; }
+  code { background:#f1f5f9; border:1px solid #e2e8f0; padding:.1em .4em; border-radius:4px; font-family:Consolas,"SF Mono",monospace; font-size:.9em; color:#0369a1; font-weight:600; }
+  .key-box { background:linear-gradient(135deg,#e0f2fe 0%,#f0f9ff 100%); border:1px solid #7dd3fc; border-left:5px solid #0369a1; border-radius:10px; padding:1.2rem 1.5rem; margin:1rem 0; }
+  .key-box h3 { color:#0c4a6e; margin-top:0; }
+  .key-box ul { margin-bottom:0; }
+  .key-box strong { color:#0369a1; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin:1rem 0; }
+  .card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:1.1rem 1.3rem; }
+  .card h3 { margin-top:0; color:#0369a1; font-size:1rem; }
+  .card ul { margin-bottom:0; }
+  .terminal { background:#0f172a; border-radius:10px; padding:1rem 1.3rem; font-family:"SF Mono",Consolas,"Courier New",monospace; font-size:.9rem; line-height:1.7; color:#e2e8f0; margin:.8rem 0; overflow-x:auto; border:1px solid rgba(56,189,248,.2); }
+  .terminal .prompt { color:#4ade80; font-weight:700; }
+  .terminal .cmd { color:#e2e8f0; }
+  .terminal .out { color:#60a5fa; }
+  .terminal .comment { color:#64748b; font-style:italic; }
+  .note { background:#f0fdf4; border-left:4px solid #22c55e; border-radius:6px; padding:.8em 1.1em; margin:.8rem 0; font-size:.93rem; color:#14532d; }
+  .note strong { color:#15803d; }
+  .warning { background:#fffbeb; border-left:4px solid #f59e0b; border-radius:6px; padding:.8em 1.1em; margin:.8rem 0; font-size:.93rem; color:#78350f; }
+  .warning strong { color:#92400e; }
+  .danger { background:#fef2f2; border-left:4px solid #ef4444; border-radius:6px; padding:.8em 1.1em; margin:.8rem 0; font-size:.93rem; color:#7f1d1d; }
+  .danger strong { color:#b91c1c; }
+  .flashcard { border:1px solid #e2e8f0; border-radius:10px; padding:1rem 1.3rem; margin:.7rem 0; background:#fff; }
+  .flashcard .q { font-weight:800; color:#0369a1; font-size:.97rem; margin-bottom:.3rem; }
+  .flashcard .a { font-size:.95rem; color:#334155; }
+  .doc-footer { margin-top:2.5rem; padding-top:1rem; border-top:1px solid #e2e8f0; text-align:center; color:#94a3b8; font-size:.82rem; line-height:1.5; }
+  .action-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(15,23,42,.94); backdrop-filter:blur(10px); border-top:1px solid rgba(56,189,248,.3); padding:.9rem 1.5rem; display:flex; justify-content:center; align-items:center; gap:.7rem; z-index:999; box-shadow:0 -4px 20px rgba(0,0,0,.25); flex-wrap:wrap; }
+  .action-bar button { font-family:inherit; font-size:.95rem; padding:.7em 1.35em; border-radius:8px; cursor:pointer; border:1px solid transparent; font-weight:700; display:inline-flex; align-items:center; gap:.5rem; white-space:nowrap; }
+  .btn-pdf { background:linear-gradient(135deg,#22c55e,#16a34a); color:#fff; box-shadow:0 4px 14px rgba(34,197,94,.45); font-size:1rem; padding:.75em 1.6em; }
+  .btn-print { background:rgba(56,189,248,.15); color:#7dd3fc; border-color:rgba(56,189,248,.4); }
+  .action-bar .hint { color:#94a3b8; font-size:.8rem; flex-basis:100%; text-align:center; }
+  @media print {
+    @page { size:A4; margin:12mm; }
+    body { background:#fff; padding:0; font-size:10.5pt; }
+    .container { box-shadow:none; border-radius:0; padding:0; max-width:none; }
+    .action-bar { display:none !important; }
+    .school-header, .lead, .key-box, .note, .warning, .danger, .terminal, .card, .flashcard { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    th { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .flashcard, .key-box { break-inside:avoid; }
+  }
+  @media (max-width:700px) {
+    .container { padding:1.5rem 1.2rem 12rem; }
+    h1 { font-size:1.3rem; }
+    .school-header { flex-direction:column; align-items:flex-start; }
+    .school-header .teacher { text-align:left; white-space:normal; }
+    .two-col { grid-template-columns:1fr; }
+    .action-bar button { font-size:.85rem; padding:.6em 1em; }
+    .action-bar .hint { display:none; }
+    .terminal { font-size:.82rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="school-header">
+    <div class="school-name">
+      Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych
+      <small>Technikum Informatyczne</small>
+    </div>
+    <div class="teacher">prowadzący: <strong>Jarosław Okrajek</strong></div>
+  </div>
+
+  <header class="doc-header">
+    <div class="badge">ASO • Klasa I • Temat 13 • Podsumowanie lekcji</div>
+    <h1>Usługi sieciowe w Windows Server – DHCP i DNS</h1>
+    <p style="color:#64748b; font-size:.95rem; margin-top:.3rem;">Najważniejsze treści do zapamiętania • ściągawka przed sprawdzianem</p>
+  </header>
+
+  <div class="lead">
+    <strong>Jedno zdanie na start:</strong> <strong>DHCP</strong> przydziela komputerom adresy IP, a <strong>DNS</strong> tłumaczy nazwy na adresy IP – razem tworzą fundament każdej sieci, a w domenie Active Directory są wręcz niezbędne.
+  </div>
+
+  <h2>1. DHCP – co trzeba zapamiętać</h2>
+
+  <div class="key-box">
+    <h3>📡 DHCP w pięciu punktach</h3>
+    <ul>
+      <li><strong>DHCP</strong> (Dynamic Host Configuration Protocol) – automatycznie przydziela adresy IP klientom w sieci.</li>
+      <li><strong>Zakres (scope)</strong> – pula adresów, które serwer może przydzielać (np. <code>192.168.50.100–200</code>).</li>
+      <li><strong>Dzierżawa (lease)</strong> – czas, na jaki klient otrzymuje adres (np. 8 dni). Po tym czasie klient musi go odnowić.</li>
+      <li><strong>Rezerwacja</strong> – stały adres IP przypisany do adresu MAC (dla drukarek, serwerów, kamer).</li>
+      <li><strong>DORA</strong> – cztery kroki DHCP: <strong>D</strong>iscover → <strong>O</strong>ffer → <strong>R</strong>equest → <strong>A</strong>ck.</li>
+    </ul>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Adres statyczny vs dynamiczny</h3>
+      <ul>
+        <li><strong>Statyczny</strong> – ręcznie wpisany, stały. Dla serwerów, drukarek, urządzeń sieciowych.</li>
+        <li><strong>Dynamiczny</strong> – z DHCP, na czas dzierżawy. Dla komputerów użytkowników.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Opcje zakresu</h3>
+      <ul>
+        <li><strong>003 Router</strong> – brama domyślna.</li>
+        <li><strong>006 DNS Servers</strong> – serwer DNS.</li>
+        <li>Klient dostaje je razem z adresem IP.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning">
+    <strong>Ważne:</strong> adresy serwerów, drukarek i urządzeń sieciowych <strong>nie mogą znajdować się w puli DHCP</strong> – muszą być statyczne lub zarezerwowane. Inaczej po upływie dzierżawy mogą się zmienić i klienci ich nie znajdą.
+  </div>
+
+  <div class="danger">
+    <strong>Pamiętaj:</strong> w domenie Active Directory serwer DHCP musi być <strong>autoryzowany</strong> (<code>Authorize</code> / <code>Add-DhcpServerInDC</code>). Bez autoryzacji nie będzie przydzielał adresów.
+  </div>
+
+  <h2>2. DNS – co trzeba zapamiętać</h2>
+
+  <div class="key-box">
+    <h3>🌐 DNS w pięciu punktach</h3>
+    <ul>
+      <li><strong>DNS</strong> (Domain Name System) – tłumaczy nazwy na adresy IP (np. <code>serwer.lab.local → 192.168.50.10</code>).</li>
+      <li><strong>Strefa wyszukiwania w przód</strong> – nazwa → adres IP (rekord <code>A</code>).</li>
+      <li><strong>Strefa wyszukiwania w tył</strong> – adres IP → nazwa (rekord <code>PTR</code>).</li>
+      <li><strong>Rekord A</strong> – host → adres IP.</li>
+      <li><strong>Rekord CNAME</strong> – alias → inna nazwa (wskazuje na rekord <code>A</code>).</li>
+    </ul>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:22%;">Rekord</th><th>Znaczenie</th><th style="width:30%;">Przykład</th></tr></thead>
+    <tbody>
+      <tr><td><code>A</code></td><td>Host → adres IP</td><td><code>serwer.lab.local → 192.168.50.10</code></td></tr>
+      <tr><td><code>CNAME</code></td><td>Alias → inna nazwa (wskazuje na rekord A)</td><td><code>www.lab.local → serwer.lab.local</code></td></tr>
+      <tr><td><code>PTR</code></td><td>Adres IP → nazwa (reverse DNS)</td><td><code>192.168.50.10 → serwer.lab.local</code></td></tr>
+      <tr><td><code>MX</code></td><td>Serwer poczty dla domeny</td><td><code>lab.local → mail.lab.local</code></td></tr>
+    </tbody>
+  </table>
+
+  <div class="warning">
+    <strong>Pułapka:</strong> <code>CNAME</code> w tej samej strefie <strong>nie może wskazywać na inny <code>CNAME</code></strong> – musi wskazywać na rekord <code>A</code> (lub nazwę spoza strefy). Łańcuch CNAME → CNAME jest niedozwolony.
+  </div>
+
+  <div class="note">
+    <strong>Dlaczego DNS jest niezbędny w AD:</strong> klienci muszą znajdować kontroler domeny po nazwie (np. <code>_ldap._tcp.lab.local</code>). Bez DNS logowanie do domeny i korzystanie z usług Active Directory nie działa.
+  </div>
+
+  <h2>3. DHCP + DNS razem – integracja z AD</h2>
+
+  <div class="key-box">
+    <h3>🏢 Jak współpracują</h3>
+    <ul>
+      <li><strong>DHCP</strong> przydziela klientom adres IP i <strong>wskazuje serwer DNS</strong> (opcja 006).</li>
+      <li><strong>DNS</strong> pozwala klientom znaleźć kontroler domeny i inne usługi AD.</li>
+      <li>Klient po pobraniu adresu z DHCP <strong>automatycznie rejestruje swoją nazwę w DNS</strong> (dynamiczne aktualizacje).</li>
+      <li>Serwer DHCP w domenie musi być <strong>autoryzowany</strong>.</li>
+    </ul>
+  </div>
+
+  <h2>4. Testowanie – kolejność kroków</h2>
+
+  <div class="terminal">
+    <div><span class="comment"># 1. Czy klient dostał adres i DNS?</span></div>
+    <div><span class="prompt">C:\&gt;</span> <span class="cmd">ipconfig /all</span></div>
+    <div><span class="out">IPv4 Address. . . . . . . . . . . : 192.168.50.101</span></div>
+    <div><span class="out">Default Gateway . . . . . . . . . : 192.168.50.10</span></div>
+    <div><span class="out">DNS Servers . . . . . . . . . . . : 192.168.50.10</span></div>
+    <div style="margin-top:.6rem;"><span class="comment"># 2. Czy DNS tłumaczy nazwy?</span></div>
+    <div><span class="prompt">C:\&gt;</span> <span class="cmd">nslookup serwer.lab.local</span></div>
+    <div><span class="out">Address: 192.168.50.10</span></div>
+    <div style="margin-top:.6rem;"><span class="comment"># 3. Czy jest łączność?</span></div>
+    <div><span class="prompt">C:\&gt;</span> <span class="cmd">ping www.lab.local</span></div>
+    <div><span class="out">Reply from 192.168.50.10: bytes=32 time&lt;1ms TTL=128</span></div>
+  </div>
+
+  <div class="note">
+    <strong>Kolejność testów:</strong> najpierw <code>ipconfig /all</code> (czy klient dostał adres i DNS), potem <code>nslookup</code> (czy DNS tłumaczy nazwy), na końcu <code>ping</code> (czy jest łączność).
+  </div>
+
+  <h2>5. Typowe problemy – szybka diagnoza</h2>
+
+  <table>
+    <thead><tr><th style="width:32%;">Objaw</th><th>Co to oznacza / co sprawdzić</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Klient ma adres <code>169.254.x.x</code></td>
+        <td><strong>APIPA</strong> – klient nie dostał odpowiedzi od DHCP. Sprawdź: autoryzację serwera, aktywność zakresu, sieć VM.</td>
+      </tr>
+      <tr>
+        <td><code>nslookup</code> nie działa</td>
+        <td>Klient nie ma ustawionego serwera DNS. Sprawdź <code>ipconfig /all</code> – czy DNS wskazuje na <code>192.168.50.10</code>.</td>
+      </tr>
+      <tr>
+        <td>Zmiana w DNS nie działa od razu</td>
+        <td>Cache DNS. Wykonaj <code>ipconfig /flushdns</code>, sprawdź <code>ipconfig /displaydns</code>.</td>
+      </tr>
+      <tr>
+        <td>Nie można zapisać strefy DNS</td>
+        <td>Brak uprawnień. Potrzebny administrator domeny lub członkostwo w grupie <code>DnsAdmins</code>.</td>
+      </tr>
+      <tr>
+        <td>DHCP nie przydziela adresów</td>
+        <td>Sprawdź autoryzację (<code>Authorize</code>), aktywność zakresu (<code>State: Active</code>), czy pula nie jest wyczerpana.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Ściągawka poleceń</h2>
+
+  <table>
+    <thead><tr><th style="width:45%;">Polecenie</th><th>Co robi</th></tr></thead>
+    <tbody>
+      <tr><td><code>ipconfig /all</code></td><td>Pełna konfiguracja sieci klienta (IP, MAC, DNS, DHCP)</td></tr>
+      <tr><td><code>ipconfig /release</code></td><td>Zwalnia dzierżawę DHCP</td></tr>
+      <tr><td><code>ipconfig /renew</code></td><td>Pobiera nowy adres z DHCP</td></tr>
+      <tr><td><code>ipconfig /flushdns</code></td><td>Czyści lokalny cache DNS</td></tr>
+      <tr><td><code>ipconfig /displaydns</code></td><td>Pokazuje zawartość cache DNS</td></tr>
+      <tr><td><code>nslookup &lt;nazwa&gt;</code></td><td>Pyta serwer DNS o adres nazwy</td></tr>
+      <tr><td><code>nslookup -type=CNAME &lt;nazwa&gt;</code></td><td>Pyta o rekord CNAME</td></tr>
+      <tr><td><code>ping &lt;nazwa&gt;</code></td><td>Testuje łączność i rozwiązywanie nazw</td></tr>
+      <tr><td><code>Add-DhcpServerInDC</code></td><td>Autoryzacja serwera DHCP w AD</td></tr>
+      <tr><td><code>Get-DhcpServerInDC</code></td><td>Lista autoryzowanych serwerów DHCP</td></tr>
+      <tr><td><code>Add-DhcpServerv4Scope</code></td><td>Tworzenie zakresu DHCP</td></tr>
+      <tr><td><code>Set-DhcpServerv4OptionValue</code></td><td>Ustawianie opcji zakresu (brama, DNS)</td></tr>
+      <tr><td><code>Add-DhcpServerv4Reservation</code></td><td>Tworzenie rezerwacji DHCP</td></tr>
+      <tr><td><code>Install-WindowsFeature -Name DNS</code></td><td>Instalacja roli DNS</td></tr>
+      <tr><td><code>Add-DnsServerPrimaryZone</code></td><td>Tworzenie strefy DNS</td></tr>
+      <tr><td><code>Add-DnsServerResourceRecordA</code></td><td>Dodanie rekordu A</td></tr>
+      <tr><td><code>Add-DnsServerResourceRecordCName</code></td><td>Dodanie rekordu CNAME</td></tr>
+      <tr><td><code>Get-WinEvent -LogName "Microsoft-Windows-DHCP-Server/Operational"</code></td><td>Odczyt logów DHCP</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Fiszki – szybka powtórka</h2>
+
+  <div class="flashcard">
+    <div class="q">Co to jest DHCP?</div>
+    <div class="a">Usługa automatycznego przydzielania adresów IP klientom w sieci.</div>
+  </div>
+  <div class="flashcard">
+    <div class="q">Co to jest zakres (scope) DHCP?</div>
+    <div class="a">Pula adresów IP, które serwer DHCP może przydzielać klientom.</div>
+  </div>
+  <div class="flashcard">
+    <div class="q">Co to jest dzierżawa DHCP?</div>
+    <div class="a">Czas, na jaki klient otrzymuje adres IP. Po upływie dzierżawy klient musi go odnowić.</div>
+  </div>
+  <div class="flashcard">
+    <div class="q">Co to jest rezerwacja DHCP?</div>
+    <div class="a">Stały adres IP przypisany do adresu MAC klienta – dla drukarek, serwerów, kamer.</div>
+  </div>
+  <div class="flashcard">
+    <div class="q">Czym jest DORA?</div>
+    <div class="a">Cztery kroki DHCP: Discover → Offer → Request → Ack.</div>
+  </div>
+  <div class="flashcard">
+    <div class="q">Co to jest DNS?</div>
+    <div class="a">System tłumaczenia nazw na adresy IP (np. <code>serwer.lab.local → 192.168.50.10</code>).</div>
+  </div>
+  <div class="flashcard">
+    <div class="q">Czym różni się rekord A od CNAME?</div>
+    <div class="a">Rekord A wskazuje bezpośrednio na adres IP. CNAME wskazuje na inną nazwę (alias), która dopiero prowadzi do rekordu A.</div>
+  </div>
+  <div class="flashcard">
+    <div class="q">Dlaczego CNAME nie może wskazywać na CNAME?</div>
+    <div class="a">To ograniczenie DNS – CNAME musi wskazywać na rekord A (lub nazwę spoza strefy). Łańcuch CNAME → CNAME w tej samej strefie jest niedozwolony.</div>
+  </div>
+  <div class="flashcard">
+    <div class="q">Co oznacza adres 169.254.x.x?</div>
+    <div class="a">APIPA – klient nie dostał odpowiedzi od serwera DHCP i sam przydzielił sobie adres z puli link-local.</div>
+  </div>
+  <div class="flashcard">
+    <div class="q">Dlaczego serwer DHCP w domenie musi być autoryzowany?</div>
+    <div class="a">Żeby nie przydzielał adresów w niekontrolowany sposób. W AD tylko autoryzowany serwer DHCP może obsługiwać klientów domeny.</div>
+  </div>
+
+  <h2>8. Trzy zdania na koniec</h2>
+
+  <div class="key-box">
+    <ul>
+      <li><strong>DHCP</strong> daje komputerom adresy IP i wskazuje im DNS – bez niego klienci nie mają poprawnych ustawień sieciowych.</li>
+      <li><strong>DNS</strong> tłumaczy nazwy na adresy IP – bez niego nie działa Active Directory ani przeglądanie stron po nazwie.</li>
+      <li><strong>Razem</strong> tworzą fundament sieci: DHCP przydziela, DNS tłumaczy, a klient może odnaleźć kontroler domeny i usługi.</li>
+    </ul>
+  </div>
+
+  <div class="doc-footer">
+    Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych • Technikum Informatyczne<br>
+    ASO – Administracja Systemami Operacyjnymi • prowadzący: Jarosław Okrajek<br>
+    Podsumowanie lekcji • Temat 13 • DHCP i DNS w Windows Server
+  </div>
+
+</div>
+
+<div class="action-bar">
+  <button type="button" class="btn-pdf" id="btnPdf">📄 Zapisz do PDF</button>
+  <button type="button" class="btn-print" id="btnPrint">🖨 Drukuj</button>
+  <span class="hint">Przycisk „Zapisz do PDF" otworzy okno druku – w polu drukarki wybierz „Zapisz jako PDF".</span>
+</div>
+
+<script>
+  const btnPdf = document.getElementById('btnPdf');
+  const btnPrint = document.getElementById('btnPrint');
+  btnPdf.addEventListener('click', () => { if (!confirm('Otworzy się okno druku. Wybierz „Zapisz jako PDF". Kontynuować?')) return; setTimeout(() => window.print(), 100); });
+  btnPrint.addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
