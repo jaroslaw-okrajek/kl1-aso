@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASO – Temat 13 – Karta pracy</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif; background:#f1f5f9; color:#0f172a; line-height:1.55; padding:2rem 1rem 8rem; }
+  .container { max-width:950px; margin:0 auto; background:#fff; padding:2.5rem 3rem; border-radius:14px; box-shadow:0 6px 30px rgba(15,23,42,.08); }
+  .school-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1.5rem; padding:.9rem 1.2rem; background:linear-gradient(90deg,#dcfce7 0%,#f0fdf4 100%); border-left:5px solid #15803d; border-radius:8px; margin-bottom:1.6rem; font-size:.9rem; }
+  .school-header .school-name { font-weight:700; color:#14532d; line-height:1.3; }
+  .school-header .school-name small { display:block; font-weight:400; color:#166534; font-size:.82rem; margin-top:.15rem; }
+  .school-header .teacher { text-align:right; color:#166534; white-space:nowrap; }
+  .school-header .teacher strong { color:#14532d; }
+  header.doc-header { border-bottom:3px solid #22c55e; padding-bottom:1rem; margin-bottom:1.5rem; }
+  header.doc-header .badge { display:inline-block; background:#dcfce7; color:#15803d; border:1px solid #86efac; padding:.25em .8em; border-radius:999px; font-size:.85rem; margin-bottom:.6rem; font-weight:700; }
+  h1 { font-size:1.7rem; line-height:1.2; margin-bottom:.4rem; color:#0f172a; font-weight:800; }
+  .env-info { background:#fffbeb; border-left:4px solid #f59e0b; border-radius:8px; padding:.9rem 1.2rem; margin-bottom:1.5rem; font-size:.92rem; color:#78350f; line-height:1.5; }
+  .env-info strong { color:#92400e; }
+  .env-info ul { padding-left:1.3em; margin:.4rem 0 0; }
+  .env-info li { margin-bottom:.2rem; }
+  .student-info { display:grid; grid-template-columns:2fr 1fr 1fr; gap:1rem; margin:1.5rem 0 2rem; padding:1rem 1.2rem; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0; font-size:.95rem; }
+  .student-info > div { display:flex; flex-direction:column; gap:.35rem; }
+  .student-info label { color:#64748b; font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+  input[type="text"], input[type="date"], textarea { width:100%; font-family:inherit; font-size:.95rem; color:#0f172a; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:.5em .7em; transition:border-color .2s, box-shadow .2s; }
+  input[type="text"]:focus, input[type="date"]:focus, textarea:focus { outline:none; border-color:#38bdf8; box-shadow:0 0 0 3px rgba(56,189,248,.18); }
+  textarea { resize:vertical; min-height:4.2em; line-height:1.5; }
+  .checkbox-block { display:flex; align-items:flex-start; gap:.55rem; margin:.9rem 0; font-size:.95rem; color:#334155; cursor:pointer; user-select:none; line-height:1.45; }
+  .checkbox-block input[type="checkbox"] { width:1.15em; height:1.15em; accent-color:#15803d; cursor:pointer; flex-shrink:0; margin-top:.2em; }
+  .task { border:1px solid #e2e8f0; border-radius:12px; padding:1.4rem 1.6rem; margin-bottom:1.5rem; background:#fff; }
+  .task-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-bottom:.6rem; border-bottom:1px dashed #cbd5e1; }
+  .task-header h2 { font-size:1.1rem; color:#15803d; margin:0; font-weight:800; }
+  .task-header .pts { background:#dcfce7; color:#15803d; padding:.2em .7em; border-radius:999px; font-size:.78rem; font-weight:700; white-space:nowrap; }
+  p, li { font-size:.97rem; }
+  ul, ol { padding-left:1.4em; margin:.6rem 0; }
+  li { margin-bottom:.35rem; }
+  table { width:100%; border-collapse:collapse; margin:.7rem 0; font-size:.93rem; }
+  th, td { padding:.55em .8em; border:1px solid #e2e8f0; text-align:left; vertical-align:middle; }
+  th { background:#f0f9ff; color:#0369a1; font-weight:700; }
+  td.center { text-align:center; }
+  code { background:#f1f5f9; border:1px solid #e2e8f0; padding:.1em .4em; border-radius:4px; font-family:Consolas,"SF Mono",monospace; font-size:.9em; color:#0369a1; font-weight:600; }
+  .steps { background:#f0f9ff; border-left:4px solid #38bdf8; border-radius:6px; padding:.9em 1.2em; margin:.9rem 0; font-size:.94rem; }
+  .steps ol { margin:.3rem 0 0 1.1rem; }
+  .steps li { margin-bottom:.3rem; }
+  .fill-row td:first-child { width:55%; background:#f8fafc; font-weight:600; color:#334155; }
+  .open-lines textarea { margin-top:.4rem; }
+  .summary { background:#f8fafc; border-radius:10px; padding:1.2rem 1.5rem; border:1px solid #e2e8f0; margin-top:2rem; }
+  .summary h2 { font-size:1.1rem; color:#0369a1; margin-bottom:.8rem; font-weight:800; }
+  .summary table { font-size:.93rem; }
+  .grade-table { font-size:.9rem; }
+  .doc-footer { margin-top:2.5rem; padding-top:1rem; border-top:1px solid #e2e8f0; text-align:center; color:#94a3b8; font-size:.82rem; line-height:1.5; }
+  .action-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(15,23,42,.94); backdrop-filter:blur(10px); border-top:1px solid rgba(56,189,248,.3); padding:.9rem 1.5rem; display:flex; justify-content:center; align-items:center; gap:.7rem; z-index:999; box-shadow:0 -4px 20px rgba(0,0,0,.25); flex-wrap:wrap; }
+  .action-bar button { font-family:inherit; font-size:.95rem; padding:.7em 1.35em; border-radius:8px; cursor:pointer; border:1px solid transparent; font-weight:700; display:inline-flex; align-items:center; gap:.5rem; white-space:nowrap; }
+  .btn-pdf { background:linear-gradient(135deg,#22c55e,#16a34a); color:#fff; box-shadow:0 4px 14px rgba(34,197,94,.45); font-size:1rem; padding:.75em 1.6em; }
+  .btn-print { background:rgba(56,189,248,.15); color:#7dd3fc; border-color:rgba(56,189,248,.4); }
+  .btn-secondary { background:rgba(56,189,248,.12); color:#7dd3fc; border-color:rgba(56,189,248,.4); }
+  .btn-danger { background:rgba(239,68,68,.12); color:#fca5a5; border-color:rgba(239,68,68,.4); }
+  .action-bar .hint { color:#94a3b8; font-size:.8rem; flex-basis:100%; text-align:center; }
+  @media print {
+    @page { size:A4; margin:12mm; }
+    body { background:#fff; padding:0; font-size:11pt; }
+    .container { box-shadow:none; border-radius:0; padding:0; max-width:none; }
+    .action-bar { display:none !important; }
+    .task { break-inside:avoid; }
+    .school-header, .env-info, .steps { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    input, textarea { border:none !important; border-bottom:1px solid #94a3b8 !important; border-radius:0 !important; background:transparent !important; padding:.2em 0 !important; }
+    .checkbox-block input[type="checkbox"] { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .task-header .pts, th { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+  @media (max-width:700px) {
+    .container { padding:1.5rem 1.2rem 12rem; }
+    .student-info { grid-template-columns:1fr; }
+    h1 { font-size:1.3rem; }
+    .school-header { flex-direction:column; align-items:flex-start; }
+    .school-header .teacher { text-align:left; white-space:normal; }
+    .action-bar button { font-size:.85rem; padding:.6em 1em; }
+    .action-bar .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="school-header">
+    <div class="school-name">
+      Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych
+      <small>Technikum Informatyczne</small>
+    </div>
+    <div class="teacher">prowadzący: <strong>Jarosław Okrajek</strong></div>
+  </div>
+
+  <header class="doc-header">
+    <div class="badge">ASO • Klasa I • Temat 13 • Karta pracy</div>
+    <h1>Usługi sieciowe w Windows Server – DHCP i DNS</h1>
+  </header>
+
+  <div class="env-info">
+    <strong>Uwaga – środowisko szkolne:</strong>
+    <ul>
+      <li>Pracujemy w maszynach wirtualnych <code>Windows-Lab</code> (Windows Server) oraz VM klienta (Windows 10/11 lub Ubuntu).</li>
+      <li>Sieć wirtualna <strong>izolowana</strong> (Internal Network / Host-only) – nie podłączamy się do sieci szkolnej.</li>
+      <li><strong>Nie uruchamiamy DHCP w sieci szkolnej</strong> – groziłoby to konfliktem adresów i zakłóceniem pracy innych stanowisk.</li>
+      <li>Wszystkie role (DHCP, DNS) instalujemy i konfigurujemy <strong>tylko w VM</strong>.</li>
+      <li>W razie problemów – reset VM lub przywrócenie migawki (snapshot) w VirtualBox.</li>
+    </ul>
+  </div>
+
+  <div class="student-info">
+    <div>
+      <label for="student-name">Imię i nazwisko</label>
+      <input type="text" id="student-name" placeholder="Wpisz imię i nazwisko" autocomplete="off">
+    </div>
+    <div>
+      <label for="student-class">Klasa</label>
+      <input type="text" id="student-class" placeholder="np. 1 TB" autocomplete="off">
+    </div>
+    <div>
+      <label for="student-date">Data</label>
+      <input type="date" id="student-date">
+    </div>
+  </div>
+
+  <!-- ZADANIE 1 -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 1 – Instalacja roli DHCP</h2>
+      <span class="pts">3 pkt</span>
+    </div>
+    <p>W <code>Server Manager</code> wybierz <code>Add Roles and Features</code> i zainstaluj rolę <strong>DHCP Server</strong>.</p>
+
+    <div class="steps">
+      <strong>Wykonaj kolejno:</strong>
+      <ol>
+        <li>Otwórz <code>Server Manager → Add Roles and Features</code>.</li>
+        <li>Zaznacz rolę <strong>DHCP Server</strong> i przejdź przez kreator.</li>
+        <li>Po instalacji sprawdź, czy rola jest widoczna w <code>Server Manager</code>.</li>
+        <li>Uzupełnij tabelę poniżej.</li>
+      </ol>
+    </div>
+
+    <table>
+      <tbody class="fill-row">
+        <tr>
+          <td>Nazwa roli, którą zainstalowałeś</td>
+          <td><input type="text" placeholder="np. DHCP Server" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Czy po instalacji trzeba wykonać dodatkową konfigurację (Complete DHCP configuration)?</td>
+          <td><input type="text" placeholder="np. tak / nie" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Gdzie w Server Manager widzisz zainstalowaną rolę DHCP?</td>
+          <td><input type="text" placeholder="np. w menu Tools → DHCP" autocomplete="off"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="checkbox-block" style="margin-top:1rem;">
+      <input type="checkbox" name="dhcp-install-done"> Zainstalowałem rolę DHCP Server.
+    </label>
+  </section>
+
+  <!-- ZADANIE 2 -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 2 – Tworzenie zakresu DHCP (scope)</h2>
+      <span class="pts">4 pkt</span>
+    </div>
+    <p>W <code>DHCP Manager</code> utwórz nowy zakres adresów: <code>192.168.50.100 – 192.168.50.200</code>, maska <code>255.255.255.0</code>, dzierżawa 8 dni.</p>
+
+    <div class="steps">
+      <strong>Wykonaj kolejno:</strong>
+      <ol>
+        <li>Otwórz <code>DHCP Manager → IPv4 → New Scope</code>.</li>
+        <li>Podaj nazwę zakresu (np. <code>Lab-Scope</code>).</li>
+        <li>Wpisz zakres adresów i maskę.</li>
+        <li>Ustaw czas dzierżawy (8 dni) i aktywuj zakres.</li>
+      </ol>
+    </div>
+
+    <table>
+      <tbody class="fill-row">
+        <tr>
+          <td>Nazwa zakresu</td>
+          <td><input type="text" placeholder="np. Lab-Scope" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Zakres adresów (od – do)</td>
+          <td><input type="text" placeholder="np. 192.168.50.100 – 192.168.50.200" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Maska podsieci</td>
+          <td><input type="text" placeholder="np. 255.255.255.0" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Czas dzierżawy</td>
+          <td><input type="text" placeholder="np. 8 dni" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Co oznacza „dzierżawa" adresu?</td>
+          <td><input type="text" placeholder="np. czas, na jaki klient otrzymuje adres IP" autocomplete="off"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="checkbox-block" style="margin-top:1rem;">
+      <input type="checkbox" name="scope-done"> Utworzyłem i aktywowałem zakres DHCP.
+    </label>
+  </section>
+
+  <!-- ZADANIE 3 -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 3 – Opcje zakresu (brama i DNS)</h2>
+      <span class="pts">3 pkt</span>
+    </div>
+    <p>Skonfiguruj opcje zakresu: <strong>Router (brama domyślna)</strong> = <code>192.168.50.10</code>, <strong>DNS Server</strong> = <code>192.168.50.10</code>.</p>
+
+    <table>
+      <tbody class="fill-row">
+        <tr>
+          <td>Adres bramy domyślnej (opcja 003 Router)</td>
+          <td><input type="text" placeholder="np. 192.168.50.10" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Adres serwera DNS (opcja 006 DNS Servers)</td>
+          <td><input type="text" placeholder="np. 192.168.50.10" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Po co klientowi te opcje?</td>
+          <td><input type="text" placeholder="np. brama – wyjście do innych sieci; DNS – tłumaczenie nazw" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Dlaczego adresy serwerów nie mogą być w puli DHCP?</td>
+          <td><input type="text" placeholder="np. bo muszą być stałe, żeby klienci zawsze je znali" autocomplete="off"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="checkbox-block" style="margin-top:1rem;">
+      <input type="checkbox" name="options-done"> Skonfigurowałem opcje zakresu (brama i DNS).
+    </label>
+  </section>
+
+  <!-- ZADANIE 4 -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 4 – Rezerwacja DHCP</h2>
+      <span class="pts">3 pkt</span>
+    </div>
+    <p>Utwórz rezerwację adresu <code>192.168.50.150</code> dla klienta o adresie MAC odczytanym poleceniem <code>ipconfig /all</code>.</p>
+
+    <div class="steps">
+      <strong>Wykonaj kolejno:</strong>
+      <ol>
+        <li>Na VM klienta wpisz <code>ipconfig /all</code> i odczytaj <code>Physical Address</code>.</li>
+        <li>W <code>DHCP Manager → Reservations → New Reservation</code> wpisz IP i MAC.</li>
+        <li>Zapisz rezerwację i sprawdź, czy pojawiła się na liście.</li>
+      </ol>
+    </div>
+
+    <table>
+      <tbody class="fill-row">
+        <tr>
+          <td>Adres MAC klienta (z <code>ipconfig /all</code>)</td>
+          <td><input type="text" placeholder="np. 08-00-27-AB-CD-EF" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Zarezerwowany adres IP</td>
+          <td><input type="text" placeholder="np. 192.168.50.150" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Po co stosujemy rezerwację?</td>
+          <td><input type="text" placeholder="np. stały adres dla drukarki/serwera, ale zarządzany z DHCP" autocomplete="off"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="checkbox-block" style="margin-top:1rem;">
+      <input type="checkbox" name="reservation-done"> Utworzyłem rezerwację DHCP dla adresu MAC.
+    </label>
+  </section>
+
+  <!-- ZADANIE 5 -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 5 – Instalacja roli DNS</h2>
+      <span class="pts">3 pkt</span>
+    </div>
+    <p>W <code>Server Manager → Add Roles and Features</code> zainstaluj rolę <strong>DNS Server</strong>.</p>
+
+    <table>
+      <tbody class="fill-row">
+        <tr>
+          <td>Nazwa roli, którą zainstalowałeś</td>
+          <td><input type="text" placeholder="np. DNS Server" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Gdzie w Server Manager widzisz zainstalowaną rolę DNS?</td>
+          <td><input type="text" placeholder="np. w menu Tools → DNS" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Dlaczego DNS jest niezbędny w domenie Active Directory?</td>
+          <td><input type="text" placeholder="np. klienci muszą znajdować kontroler domeny po nazwie" autocomplete="off"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="checkbox-block" style="margin-top:1rem;">
+      <input type="checkbox" name="dns-install-done"> Zainstalowałem rolę DNS Server.
+    </label>
+  </section>
+
+  <!-- ZADANIE 6 -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 6 – Strefa wyszukiwania w przód</h2>
+      <span class="pts">4 pkt</span>
+    </div>
+    <p>W <code>DNS Manager</code> utwórz strefę wyszukiwania w przód o nazwie <code>lab.local</code> (typ: główna, integrowana z AD).</p>
+
+    <div class="steps">
+      <strong>Wykonaj kolejno:</strong>
+      <ol>
+        <li>Otwórz <code>DNS Manager → Forward Lookup Zones → New Zone</code>.</li>
+        <li>Wybierz typ strefy (główna, integrowana z AD).</li>
+        <li>Wpisz nazwę strefy: <code>lab.local</code>.</li>
+        <li>Zakończ kreator i sprawdź, czy strefa jest widoczna.</li>
+      </ol>
+    </div>
+
+    <table>
+      <tbody class="fill-row">
+        <tr>
+          <td>Nazwa utworzonej strefy</td>
+          <td><input type="text" placeholder="np. lab.local" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Typ strefy</td>
+          <td><input type="text" placeholder="np. główna, integrowana z AD" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Co oznacza „strefa wyszukiwania w przód"?</td>
+          <td><input type="text" placeholder="np. nazwa → adres IP" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Czym różni się strefa w tył od strefy w przód?</td>
+          <td><input type="text" placeholder="np. w tył: adres IP → nazwa (rekord PTR)" autocomplete="off"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="checkbox-block" style="margin-top:1rem;">
+      <input type="checkbox" name="zone-done"> Utworzyłem strefę wyszukiwania w przód <code>lab.local</code>.
+    </label>
+  </section>
+
+  <!-- ZADANIE 7 -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 7 – Rekordy A i CNAME</h2>
+      <span class="pts">4 pkt</span>
+    </div>
+    <p>Dodaj rekord <code>A</code> dla <code>serwer.lab.local → 192.168.50.10</code> oraz rekord <code>CNAME</code> dla <code>www.lab.local → serwer.lab.local</code>.</p>
+
+    <table>
+      <tbody class="fill-row">
+        <tr>
+          <td>Rekord A – nazwa i adres IP</td>
+          <td><input type="text" placeholder="np. serwer.lab.local → 192.168.50.10" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Rekord CNAME – alias i cel</td>
+          <td><input type="text" placeholder="np. www.lab.local → serwer.lab.local" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Czym różni się rekord A od CNAME?</td>
+          <td><input type="text" placeholder="np. A wskazuje na IP, CNAME na inną nazwę" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Dlaczego CNAME nie może wskazywać na inny CNAME w tej samej strefie?</td>
+          <td><input type="text" placeholder="np. to ograniczenie DNS – CNAME musi wskazywać na rekord A" autocomplete="off"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="checkbox-block" style="margin-top:1rem;">
+      <input type="checkbox" name="records-done"> Dodałem rekordy A i CNAME.
+    </label>
+  </section>
+
+  <!-- ZADANIE 8 -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 8 – Testowanie DHCP z klienta</h2>
+      <span class="pts">4 pkt</span>
+    </div>
+    <p>Na VM klienta przełącz kartę sieciową na DHCP, a następnie wykonaj <code>ipconfig /release</code> i <code>ipconfig /renew</code>. Sprawdź <code>ipconfig /all</code>.</p>
+
+    <table>
+      <tbody class="fill-row">
+        <tr>
+          <td>Adres IP pobrany z DHCP</td>
+          <td><input type="text" placeholder="np. 192.168.50.101" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Brama domyślna (Default Gateway)</td>
+          <td><input type="text" placeholder="np. 192.168.50.10" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Serwer DNS (DNS Servers)</td>
+          <td><input type="text" placeholder="np. 192.168.50.10" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Czy klient dostał adres z zakresu DHCP?</td>
+          <td><input type="text" placeholder="np. tak / nie" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Co oznacza adres 169.254.x.x?</td>
+          <td><input type="text" placeholder="np. APIPA – klient nie dostał odpowiedzi od DHCP" autocomplete="off"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="checkbox-block" style="margin-top:1rem;">
+      <input type="checkbox" name="dhcp-test-done"> Pobrałem adres z DHCP i sprawdziłem <code>ipconfig /all</code>.
+    </label>
+  </section>
+
+  <!-- ZADANIE 9 -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 9 – Testowanie DNS z klienta</h2>
+      <span class="pts">3 pkt</span>
+    </div>
+    <p>Na VM klienta wykonaj <code>nslookup serwer.lab.local</code>, <code>nslookup www.lab.local</code> oraz <code>ping www.lab.local</code>.</p>
+
+    <table>
+      <tbody class="fill-row">
+        <tr>
+          <td>Wynik <code>nslookup serwer.lab.local</code></td>
+          <td><input type="text" placeholder="np. Address: 192.168.50.10" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Wynik <code>nslookup www.lab.local</code></td>
+          <td><input type="text" placeholder="np. www.lab.local → serwer.lab.local → 192.168.50.10" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Wynik <code>ping www.lab.local</code></td>
+          <td><input type="text" placeholder="np. Reply from 192.168.50.10" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Czy DNS przetłumaczył nazwę na adres IP?</td>
+          <td><input type="text" placeholder="np. tak / nie" autocomplete="off"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="checkbox-block" style="margin-top:1rem;">
+      <input type="checkbox" name="dns-test-done"> Przetestowałem DNS z klienta.
+    </label>
+  </section>
+
+  <!-- ZADANIE 10 -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 10 – Diagnostyka i logi</h2>
+      <span class="pts">3 pkt</span>
+    </div>
+    <p>Wykonaj <code>ipconfig /flushdns</code> i <code>ipconfig /displaydns</code>. Sprawdź logi DHCP w <code>Event Viewer</code>.</p>
+
+    <table>
+      <tbody class="fill-row">
+        <tr>
+          <td>Co robi <code>ipconfig /flushdns</code>?</td>
+          <td><input type="text" placeholder="np. czyści lokalny cache DNS" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Co pokazuje <code>ipconfig /displaydns</code>?</td>
+          <td><input type="text" placeholder="np. zawartość cache DNS" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Jeden wpis z logów DHCP (Event Viewer)</td>
+          <td><input type="text" placeholder="np. Event ID 10 – przydzielono adres 192.168.50.101" autocomplete="off"></td>
+        </tr>
+        <tr>
+          <td>Jak rozpoznać, że DHCP nie działa?</td>
+          <td><input type="text" placeholder="np. klient ma adres 169.254.x.x (APIPA)" autocomplete="off"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="checkbox-block" style="margin-top:1rem;">
+      <input type="checkbox" name="diagnostics-done"> Wykonałem diagnostykę DNS i sprawdziłem logi DHCP.
+    </label>
+  </section>
+
+  <!-- ZADANIE 11 – REFLEKSJA -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 11 – Refleksja</h2>
+      <span class="pts">4 pkt</span>
+    </div>
+    <p>Odpowiedz krótko (3–5 zdań):</p>
+    <p style="margin-top:.6rem;"><strong>Wyobraź sobie, że jesteś administratorem sieci w firmie. Klienci zgłaszają, że „nie mają internetu", a na komputerach widnieje adres 169.254.x.x. Jakie kroki podejmiesz, żeby zdiagnozować problem? Co sprawdzisz w pierwszej kolejności i dlaczego?</strong></p>
+    <div class="open-lines">
+      <textarea rows="5" placeholder="Twoja odpowiedź..."></textarea>
+    </div>
+  </section>
+
+  <!-- ZADANIE 12 – PRACA DOMOWA -->
+  <section class="task">
+    <div class="task-header">
+      <h2>Zadanie 12 – Praca domowa</h2>
+      <span class="pts">bez punktów</span>
+    </div>
+    <p><strong>Dla wszystkich:</strong> w zeszycie zapisz tabelę 8 pojęć z lekcji: DHCP, zakres, dzierżawa, rezerwacja, DNS, strefa wyszukiwania w przód, rekord A, rekord CNAME. Dla każdego pojęcia napisz definicję i podaj jeden przykład użycia.</p>
+    <div class="open-lines">
+      <textarea rows="6" placeholder="1. DHCP – ...&#10;2. Zakres – ...&#10;3. Dzierżawa – ...&#10;4. Rezerwacja – ...&#10;5. DNS – ...&#10;6. Strefa w przód – ...&#10;7. Rekord A – ...&#10;8. Rekord CNAME – ..."></textarea>
+    </div>
+
+    <p style="margin-top:1rem;"><strong>Dla chętnych (na plus):</strong></p>
+    <p style="margin-top:.4rem;">Sprawdź w <code>nslookup -type=CNAME www.lab.local</code> i wyjaśnij w 2–3 zdaniach, dlaczego <code>CNAME</code> nie może wskazywać na inny <code>CNAME</code> w tej samej strefie.</p>
+    <div class="open-lines">
+      <textarea rows="3" placeholder="Twoja odpowiedź dla chętnych..."></textarea>
+    </div>
+  </section>
+
+  <section class="summary">
+    <h2>Punktacja i progi ocen</h2>
+    <table>
+      <thead><tr><th>Zadanie</th><th style="width:100px;">Punkty</th></tr></thead>
+      <tbody>
+        <tr><td>Zadanie 1 – instalacja DHCP</td><td class="center">3</td></tr>
+        <tr><td>Zadanie 2 – zakres DHCP</td><td class="center">4</td></tr>
+        <tr><td>Zadanie 3 – opcje zakresu</td><td class="center">3</td></tr>
+        <tr><td>Zadanie 4 – rezerwacja DHCP</td><td class="center">3</td></tr>
+        <tr><td>Zadanie 5 – instalacja DNS</td><td class="center">3</td></tr>
+        <tr><td>Zadanie 6 – strefa w przód</td><td class="center">4</td></tr>
+        <tr><td>Zadanie 7 – rekordy A i CNAME</td><td class="center">4</td></tr>
+        <tr><td>Zadanie 8 – testowanie DHCP</td><td class="center">4</td></tr>
+        <tr><td>Zadanie 9 – testowanie DNS</td><td class="center">3</td></tr>
+        <tr><td>Zadanie 10 – diagnostyka i logi</td><td class="center">3</td></tr>
+        <tr><td>Zadanie 11 – refleksja</td><td class="center">4</td></tr>
+        <tr><td><strong>Razem</strong></td><td class="center"><strong>38</strong></td></tr>
+      </tbody>
+    </table>
+
+    <table class="grade-table" style="margin-top:1rem;">
+      <thead><tr><th>Punkty</th><th>Ocena</th></tr></thead>
+      <tbody>
+        <tr><td>36–38</td><td>celujący</td></tr>
+        <tr><td>32–35</td><td>bardzo dobry</td></tr>
+        <tr><td>26–31</td><td>dobry</td></tr>
+        <tr><td>19–25</td><td>dostateczny</td></tr>
+        <tr><td>12–18</td><td>dopuszczający</td></tr>
+        <tr><td>0–11</td><td>niedostateczny</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="doc-footer">
+    Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych • Technikum Informatyczne<br>
+    ASO – Administracja Systemami Operacyjnymi • prowadzący: Jarosław Okrajek
+  </div>
+
+</div>
+
+<div class="action-bar">
+  <button type="button" class="btn-pdf" id="btnPdf">📄 Zapisz do PDF</button>
+  <button type="button" class="btn-print" id="btnPrint">🖨 Drukuj</button>
+  <button type="button" class="btn-secondary" id="btnSave">📥 Zapisz wersję roboczą</button>
+  <button type="button" class="btn-secondary" id="btnLoad">📂 Wczytaj wersję roboczą</button>
+  <button type="button" class="btn-danger" id="btnClear">🗑 Wyczyść pola</button>
+  <span class="hint">Przycisk „Zapisz do PDF" otworzy okno druku – w polu drukarki wybierz „Zapisz jako PDF".</span>
+  <input type="file" id="fileInput" accept=".html,.htm" style="display:none;">
+</div>
+
+<script>
+  const btnPdf = document.getElementById('btnPdf');
+  const btnPrint = document.getElementById('btnPrint');
+  const btnSave = document.getElementById('btnSave');
+  const btnLoad = document.getElementById('btnLoad');
+  const btnClear = document.getElementById('btnClear');
+  const fileInput = document.getElementById('fileInput');
+  const STORAGE_KEY = 'aso-temat13-karta-pracy-v1';
+
+  btnPdf.addEventListener('click', () => {
+    if (!confirm('Otworzy się okno druku. Wybierz „Zapisz jako PDF". Kontynuować?')) return;
+    setTimeout(() => window.print(), 100);
+  });
+  btnPrint.addEventListener('click', () => window.print());
+
+  btnSave.addEventListener('click', async () => {
+    try {
+      const html = await fetch(location.href).then(r => r.text());
+      const saved = snapshotState();
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      doc.querySelectorAll('input[type="text"], input[type="date"]').forEach((el, i) => {
+        if (saved.inputs[i] !== undefined && saved.inputs[i] !== null) el.setAttribute('value', saved.inputs[i]);
+      });
+      doc.querySelectorAll('textarea').forEach((el, i) => {
+        if (saved.textareas[i] !== undefined) el.textContent = saved.textareas[i];
+      });
+      doc.querySelectorAll('input[type="checkbox"]').forEach((el, i) => {
+        if (saved.checkboxes[i]) el.setAttribute('checked', 'checked');
+        else el.removeAttribute('checked');
+      });
+      const out = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+      const blob = new Blob([out], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const name = (document.getElementById('student-name').value || 'uczen').trim().replace(/\s+/g, '_').toLowerCase();
+      const date = new Date().toISOString().slice(0,10);
+      a.href = url;
+      a.download = `aso-temat13-karta-pracy_${name}_${date}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (err) { alert('Nie udało się zapisać pliku: ' + err.message); }
+  });
+
+  btnLoad.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(text, 'text/html');
+      const inputs = doc.querySelectorAll('input[type="text"], input[type="date"]');
+      const textareas = doc.querySelectorAll('textarea');
+      const checks = doc.querySelectorAll('input[type="checkbox"]');
+      const myInputs = document.querySelectorAll('input[type="text"], input[type="date"]');
+      const myTextareas = document.querySelectorAll('textarea');
+      const myChecks = document.querySelectorAll('input[type="checkbox"]');
+      inputs.forEach((el, i) => { if (myInputs[i]) myInputs[i].value = el.value || ''; });
+      textareas.forEach((el, i) => { if (myTextareas[i]) myTextareas[i].value = el.textContent || ''; });
+      checks.forEach((el, i) => { if (myChecks[i]) myChecks[i].checked = el.checked; });
+      alert('Wersja robocza została wczytana.');
+    } catch (err) { alert('Nie udało się wczytać pliku: ' + err.message); }
+    finally { fileInput.value = ''; }
+  });
+
+  btnClear.addEventListener('click', () => {
+    if (!confirm('Na pewno wyczyścić wszystkie wypełnione pola?')) return;
+    document.querySelectorAll('input[type="text"], input[type="date"], textarea').forEach(el => el.value = '');
+    document.querySelectorAll('input[type="checkbox"]').forEach(el => el.checked = false);
+  });
+
+  function snapshotState() {
+    return {
+      inputs: [...document.querySelectorAll('input[type="text"], input[type="date"]')].map(el => el.value),
+      textareas: [...document.querySelectorAll('textarea')].map(el => el.value),
+      checkboxes: [...document.querySelectorAll('input[type="checkbox"]')].map(el => el.checked)
+    };
+  }
+  function autoSave() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshotState())); } catch (e) {} }
+  function autoRestore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      const inputs = document.querySelectorAll('input[type="text"], input[type="date"]');
+      const textareas = document.querySelectorAll('textarea');
+      const checks = document.querySelectorAll('input[type="checkbox"]');
+      saved.inputs.forEach((v, i) => { if (inputs[i]) inputs[i].value = v; });
+      saved.textareas.forEach((v, i) => { if (textareas[i]) textareas[i].value = v; });
+      saved.checkboxes.forEach((v, i) => { if (checks[i]) checks[i].checked = v; });
+    } catch (e) {}
+  }
+  document.addEventListener('input', autoSave);
+  document.addEventListener('change', autoSave);
+  autoRestore();
+
+  const dateInput = document.getElementById('student-date');
+  if (dateInput && !dateInput.value) {
+    const t = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    dateInput.value = `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASO – Temat 13 – Rozwiązanie testu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif; background:#f1f5f9; color:#0f172a; line-height:1.55; padding:2rem 1rem 8rem; }
+  .container { max-width:950px; margin:0 auto; background:#fff; padding:2.5rem 3rem; border-radius:14px; box-shadow:0 6px 30px rgba(15,23,42,.08); }
+  .school-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1.5rem; padding:.9rem 1.2rem; background:linear-gradient(90deg,#dbeafe 0%,#eff6ff 100%); border-left:5px solid #1d4ed8; border-radius:8px; margin-bottom:1.6rem; font-size:.9rem; }
+  .school-header .school-name { font-weight:700; color:#1e3a8a; line-height:1.3; }
+  .school-header .school-name small { display:block; font-weight:400; color:#1e40af; font-size:.82rem; margin-top:.15rem; }
+  .school-header .teacher { text-align:right; color:#1e40af; white-space:nowrap; }
+  .school-header .teacher strong { color:#1e3a8a; }
+  header.doc-header { border-bottom:3px solid #3b82f6; padding-bottom:1rem; margin-bottom:1.5rem; }
+  header.doc-header .badge { display:inline-block; background:#dbeafe; color:#1d4ed8; border:1px solid #93c5fd; padding:.25em .8em; border-radius:999px; font-size:.85rem; margin-bottom:.6rem; font-weight:700; }
+  h1 { font-size:1.7rem; line-height:1.2; margin-bottom:.4rem; color:#0f172a; font-weight:800; }
+  .solution-banner { background:linear-gradient(135deg,#dbeafe 0%,#eff6ff 100%); border:1px solid #93c5fd; border-left:5px solid #1d4ed8; border-radius:8px; padding:.9rem 1.2rem; margin-bottom:1.5rem; font-size:.92rem; color:#1e3a8a; line-height:1.5; }
+  .solution-banner strong { color:#1e3a8a; }
+  .student-info { display:grid; grid-template-columns:2fr 1fr 1fr; gap:1rem; margin:1.5rem 0 2rem; padding:1rem 1.2rem; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0; font-size:.95rem; }
+  .student-info > div { display:flex; flex-direction:column; gap:.35rem; }
+  .student-info label { color:#64748b; font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+  input[type="text"], input[type="date"] { width:100%; font-family:inherit; font-size:.95rem; color:#0f172a; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:.5em .7em; }
+  .exam-info { background:#f0f9ff; border-left:4px solid #38bdf8; border-radius:8px; padding:1rem 1.3rem; margin-bottom:1.8rem; font-size:.95rem; color:#0c4a6e; line-height:1.55; }
+  .exam-info strong { color:#0369a1; }
+  .exam-info ul { padding-left:1.3em; margin:.5rem 0 0; }
+  .exam-info li { margin-bottom:.2rem; }
+  .question { border:1px solid #e2e8f0; border-radius:12px; padding:1.2rem 1.4rem; margin-bottom:1.1rem; background:#fff; }
+  .question .q-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:.9rem; }
+  .question .q-text { font-size:1rem; font-weight:700; color:#0f172a; line-height:1.45; }
+  .question .q-num { display:inline-flex; align-items:center; justify-content:center; background:#1d4ed8; color:#fff; width:30px; height:30px; border-radius:50%; font-weight:800; font-size:.95rem; margin-right:.6rem; vertical-align:middle; flex-shrink:0; }
+  .question .q-pts { background:#fef3c7; color:#92400e; padding:.2em .65em; border-radius:999px; font-size:.78rem; font-weight:700; white-space:nowrap; flex-shrink:0; }
+  .options { display:flex; flex-direction:column; gap:.45rem; margin-top:.5rem; }
+  .option { display:flex; align-items:flex-start; gap:.7rem; padding:.55em .9em; border:1.5px solid #e2e8f0; border-radius:8px; background:#f8fafc; font-size:.95rem; color:#334155; line-height:1.4; }
+  .option.correct { background:#dcfce7; border-color:#22c55e; color:#14532d; font-weight:700; }
+  .option.correct .letter { color:#15803d; }
+  .option .letter { font-weight:800; color:#0369a1; flex-shrink:0; min-width:1.2em; }
+  .option .mark { margin-left:auto; color:#15803d; font-weight:800; flex-shrink:0; }
+  code { background:#f1f5f9; border:1px solid #e2e8f0; padding:.1em .4em; border-radius:4px; font-family:Consolas,"SF Mono",monospace; font-size:.9em; color:#0369a1; font-weight:600; }
+  .fill-list { list-style:none; padding:0; margin:.6rem 0; }
+  .fill-list li { display:flex; align-items:center; gap:.7rem; padding:.55em 0; border-bottom:1px dashed #e2e8f0; font-size:.95rem; color:#334155; }
+  .fill-list li:last-child { border-bottom:none; }
+  .fill-list .num { font-weight:800; color:#0369a1; min-width:1.5em; flex-shrink:0; }
+  .fill-list .answer { flex:1; padding:.5em .7em; border:1px solid #22c55e; border-radius:6px; font-family:Consolas,"SF Mono",monospace; font-size:.93rem; background:#f0fdf4; color:#14532d; font-weight:700; }
+  .answer-block { background:#f0fdf4; border:1px solid #22c55e; border-left:5px solid #22c55e; border-radius:8px; padding:1rem 1.3rem; margin-top:.6rem; font-size:.95rem; color:#14532d; line-height:1.55; }
+  .answer-block strong { color:#15803d; }
+  .answer-block ul, .answer-block ol { padding-left:1.3em; margin:.4rem 0 0; }
+  .answer-block li { margin-bottom:.3rem; }
+  .score-section { background:#f8fafc; border-radius:12px; padding:1.4rem 1.6rem; border:1px solid #e2e8f0; margin-top:2rem; }
+  .score-section h2 { font-size:1.1rem; color:#0369a1; margin-bottom:1rem; font-weight:800; }
+  .score-table, .final-table { width:100%; border-collapse:collapse; font-size:.92rem; margin-bottom:1rem; }
+  .score-table th, .score-table td, .final-table th, .final-table td { padding:.55em .85em; border:1px solid #e2e8f0; text-align:left; }
+  .score-table th, .final-table th { background:#f0f9ff; color:#0369a1; font-weight:700; }
+  .score-table td.center { text-align:center; font-weight:700; }
+  .final-table .grade-cell { font-weight:800; color:#0369a1; }
+  .doc-footer { margin-top:2.5rem; padding-top:1rem; border-top:1px solid #e2e8f0; text-align:center; color:#94a3b8; font-size:.82rem; line-height:1.5; }
+  .action-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(15,23,42,.94); backdrop-filter:blur(10px); border-top:1px solid rgba(56,189,248,.3); padding:.9rem 1.5rem; display:flex; justify-content:center; align-items:center; gap:.7rem; z-index:999; box-shadow:0 -4px 20px rgba(0,0,0,.25); flex-wrap:wrap; }
+  .action-bar button { font-family:inherit; font-size:.95rem; padding:.7em 1.35em; border-radius:8px; cursor:pointer; border:1px solid transparent; font-weight:700; display:inline-flex; align-items:center; gap:.5rem; white-space:nowrap; }
+  .btn-pdf { background:linear-gradient(135deg,#22c55e,#16a34a); color:#fff; box-shadow:0 4px 14px rgba(34,197,94,.45); font-size:1rem; padding:.75em 1.6em; }
+  .btn-print { background:rgba(56,189,248,.15); color:#7dd3fc; border-color:rgba(56,189,248,.4); }
+  .action-bar .hint { color:#94a3b8; font-size:.8rem; flex-basis:100%; text-align:center; }
+  @media print {
+    @page { size:A4; margin:12mm; }
+    body { background:#fff; padding:0; font-size:11pt; }
+    .container { box-shadow:none; border-radius:0; padding:0; max-width:none; }
+    .action-bar { display:none !important; }
+    .question { break-inside:avoid; }
+    .school-header, .exam-info, .score-section, .solution-banner, .option.correct, .answer-block, .fill-list .answer { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+  @media (max-width:700px) {
+    .container { padding:1.5rem 1.2rem 12rem; }
+    .student-info { grid-template-columns:1fr; }
+    h1 { font-size:1.3rem; }
+    .school-header { flex-direction:column; align-items:flex-start; }
+    .school-header .teacher { text-align:left; white-space:normal; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="school-header">
+    <div class="school-name">
+      Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych
+      <small>Technikum Informatyczne</small>
+    </div>
+    <div class="teacher">prowadzący: <strong>Jarosław Okrajek</strong></div>
+  </div>
+
+  <header class="doc-header">
+    <div class="badge">ASO • Klasa I • Temat 13 • Rozwiązanie testu</div>
+    <h1>Rozwiązanie testu: Usługi sieciowe w Windows Server – DHCP i DNS</h1>
+  </header>
+
+  <div class="solution-banner">
+    <strong>To jest rozwiązanie testu – wzorzec dla nauczyciela.</strong> Poprawne odpowiedzi zaznaczono kolorem zielonym. W pytaniach otwartych podano wzorcowe odpowiedzi – uczeń może odpowiedzieć inaczej, ale powinien uwzględnić kluczowe elementy wskazane w komentarzu do punktacji.
+  </div>
+
+  <div class="student-info">
+    <div>
+      <label for="student-name">Imię i nazwisko</label>
+      <input type="text" id="student-name" value="Jan Kowalski (wzorzec)" autocomplete="off">
+    </div>
+    <div>
+      <label for="student-class">Klasa</label>
+      <input type="text" id="student-class" value="1 TB" autocomplete="off">
+    </div>
+    <div>
+      <label for="student-date">Data</label>
+      <input type="date" id="student-date">
+    </div>
+  </div>
+
+  <div class="exam-info">
+    <strong>Instrukcja:</strong> przeczytaj uważnie każde pytanie. W pytaniach zamkniętych zaznacz <strong>jedną</strong> poprawną odpowiedź. W pytaniach otwartych pisz krótko, ale konkretnie.
+    <ul>
+      <li><strong>10 pytań</strong> – 6 zamkniętych + 2 uzupełnienia + 2 otwarte</li>
+      <li><strong>Maksymalnie 24 punkty</strong></li>
+      <li><strong>Czas:</strong> 30 minut</li>
+      <li><strong>Bez komputera</strong> – test pisemny</li>
+    </ul>
+  </div>
+
+  <!-- PYTANIE 1 -->
+  <div class="question">
+    <div class="q-header">
+      <div class="q-text"><span class="q-num">1</span>Do czego służy usługa DHCP?</div>
+      <span class="q-pts">2 pkt</span>
+    </div>
+    <div class="options">
+      <div class="option"><span class="letter">A.</span>Do tłumaczenia nazw na adresy IP</div>
+      <div class="option correct"><span class="letter">B.</span>Do automatycznego przydzielania adresów IP klientom w sieci<span class="mark">✓</span></div>
+      <div class="option"><span class="letter">C.</span>Do blokowania ruchu sieciowego</div>
+      <div class="option"><span class="letter">D.</span>Do szyfrowania połączeń sieciowych</div>
+    </div>
+  </div>
+
+  <!-- PYTANIE 2 -->
+  <div class="question">
+    <div class="q-header">
+      <div class="q-text"><span class="q-num">2</span>Które polecenie na kliencie zwolni dzierżawę DHCP i pobierze nowy adres?</div>
+      <span class="q-pts">2 pkt</span>
+    </div>
+    <div class="options">
+      <div class="option"><span class="letter">A.</span><code>ipconfig /flushdns</code></div>
+      <div class="option correct"><span class="letter">B.</span><code>ipconfig /release</code> i <code>ipconfig /renew</code><span class="mark">✓</span></div>
+      <div class="option"><span class="letter">C.</span><code>nslookup</code></div>
+      <div class="option"><span class="letter">D.</span><code>ping</code></div>
+    </div>
+  </div>
+
+  <!-- PYTANIE 3 -->
+  <div class="question">
+    <div class="q-header">
+      <div class="q-text"><span class="q-num">3</span>Czym jest zakres (scope) DHCP?</div>
+      <span class="q-pts">2 pkt</span>
+    </div>
+    <div class="options">
+      <div class="option"><span class="letter">A.</span>Stały adres IP przypisany do adresu MAC</div>
+      <div class="option"><span class="letter">B.</span>Czas, na jaki klient otrzymuje adres IP</div>
+      <div class="option correct"><span class="letter">C.</span>Pula adresów IP, które serwer DHCP może przydzielać<span class="mark">✓</span></div>
+      <div class="option"><span class="letter">D.</span>Lista rekordów DNS w strefie</div>
+    </div>
+  </div>
+
+  <!-- PYTANIE 4 -->
+  <div class="question">
+    <div class="q-header">
+      <div class="q-text"><span class="q-num">4</span>Który rekord DNS wskazuje bezpośrednio na adres IP?</div>
+      <span class="q-pts">2 pkt</span>
+    </div>
+    <div class="options">
+      <div class="option"><span class="letter">A.</span><code>CNAME</code></div>
+      <div class="option"><span class="letter">B.</span><code>MX</code></div>
+      <div class="option"><span class="letter">C.</span><code>PTR</code></div>
+      <div class="option correct"><span class="letter">D.</span><code>A</code><span class="mark">✓</span></div>
+    </div>
+  </div>
+
+  <!-- PYTANIE 5 -->
+  <div class="question">
+    <div class="q-header">
+      <div class="q-text"><span class="q-num">5</span>Co oznacza adres <code>169.254.x.x</code> na kliencie?</div>
+      <span class="q-pts">2 pkt</span>
+    </div>
+    <div class="options">
+      <div class="option"><span class="letter">A.</span>Klient poprawnie pobrał adres z DHCP</div>
+      <div class="option correct"><span class="letter">B.</span>Klient nie dostał odpowiedzi od DHCP i przydzielił sobie adres APIPA<span class="mark">✓</span></div>
+      <div class="option"><span class="letter">C.</span>Klient ma poprawnie skonfigurowany DNS</div>
+      <div class="option"><span class="letter">D.</span>Klient jest w domenie Active Directory</div>
+    </div>
+  </div>
+
+  <!-- PYTANIE 6 -->
+  <div class="question">
+    <div class="q-header">
+      <div class="q-text"><span class="q-num">6</span>Które polecenie pozwala sprawdzić, czy nazwa <code>serwer.lab.local</code> tłumaczy się na adres IP?</div>
+      <span class="q-pts">2 pkt</span>
+    </div>
+    <div class="options">
+      <div class="option"><span class="letter">A.</span><code>ipconfig /all</code></div>
+      <div class="option"><span class="letter">B.</span><code>ipconfig /flushdns</code></div>
+      <div class="option correct"><span class="letter">C.</span><code>nslookup serwer.lab.local</code><span class="mark">✓</span></div>
+      <div class="option"><span class="letter">D.</span><code>ipconfig /release</code></div>
+    </div>
+  </div>
+
+  <!-- PYTANIE 7 -->
+  <div class="question">
+    <div class="q-header">
+      <div class="q-text"><span class="q-num">7</span>Uzupełnij zdania. Wpisz brakujące polecenie lub nazwę.</div>
+      <span class="q-pts">4 pkt</span>
+    </div>
+    <ul class="fill-list">
+      <li><span class="num">a)</span>Aby odświeżyć listę pakietów w Ubuntu, wpisujemy <span class="answer">sudo apt update</span></li>
+      <li><span class="num">b)</span>Aby sprawdzić stan firewalla w Ubuntu, wpisujemy <span class="answer">sudo ufw status</span></li>
+      <li><span class="num">c)</span>Aby sprawdzić politykę haseł użytkownika, wpisujemy <span class="answer">sudo chage -l &lt;user&gt;</span></li>
+      <li><span class="num">d)</span>Aby odczytać pełną konfigurację sieci klienta, wpisujemy <span class="answer">ipconfig /all</span></li>
+    </ul>
+  </div>
+
+  <!-- PYTANIE 8 -->
+  <div class="question">
+    <div class="q-header">
+      <div class="q-text"><span class="q-num">8</span>Oceń, czy zdania są prawdziwe (P) czy fałszywe (F).</div>
+      <span class="q-pts">4 pkt</span>
+    </div>
+    <ul class="fill-list">
+      <li><span class="num">a)</span>Dzierżawa DHCP to czas, na jaki klient otrzymuje adres IP. <span class="answer" style="max-width:80px; text-align:center;">P</span></li>
+      <li><span class="num">b)</span>Rekord CNAME może wskazywać na inny rekord CNAME w tej samej strefie. <span class="answer" style="max-width:80px; text-align:center;">F</span></li>
+      <li><span class="num">c)</span>Serwer DHCP w domenie Active Directory musi być autoryzowany. <span class="answer" style="max-width:80px; text-align:center;">P</span></li>
+      <li><span class="num">d)</span>Adresy serwerów mogą znajdować się w puli DHCP. <span class="answer" style="max-width:80px; text-align:center;">F</span></li>
+    </ul>
+  </div>
+
+  <!-- PYTANIE 9 -->
+  <div class="question">
+    <div class="q-header">
+      <div class="q-text"><span class="q-num">9</span>Wyjaśnij krótko (2–3 zdania), dlaczego DHCP i DNS są nazywane fundamentem sieci opartej o Active Directory. Podaj <strong>dwa argumenty</strong>.</div>
+      <span class="q-pts">2 pkt</span>
+    </div>
+    <div class="answer-block">
+      <strong>Wzorcowa odpowiedź:</strong>
+      <ol>
+        <li><strong>DHCP</strong> automatycznie przydziela klientom adresy IP i wskazuje im serwer DNS (opcje zakresu). Bez DHCP klienci nie mieliby poprawnych ustawień sieciowych i nie mogliby komunikować się z domeną.</li>
+        <li><strong>DNS</strong> pozwala klientom znajdować kontroler domeny i inne usługi AD po nazwie (np. <code>_ldap._tcp.lab.local</code>). Bez DNS logowanie do domeny i korzystanie z usług Active Directory nie działa.</li>
+      </ol>
+      <p style="margin-top:.5rem;"><strong>Punktacja:</strong> 1 pkt za każdy poprawny argument (DHCP → adresy i ustawienia sieciowe; DNS → lokalizowanie kontrolera domeny i usług AD).</p>
+    </div>
+  </div>
+
+  <!-- PYTANIE 10 -->
+  <div class="question">
+    <div class="q-header">
+      <div class="q-text"><span class="q-num">10</span>Jesteś administratorem sieci w firmie. Klienci zgłaszają, że „nie mają internetu", a na komputerach widnieje adres <code>169.254.x.x</code>. Opisz w punktach (minimum 3 kroki), jakie działania podejmiesz, żeby zdiagnozować problem.</div>
+      <span class="q-pts">2 pkt</span>
+    </div>
+    <div class="answer-block">
+      <strong>Wzorcowa odpowiedź:</strong>
+      <ol>
+        <li>Sprawdzę, czy serwer DHCP jest dostępny i czy usługa DHCP jest uruchomiona oraz <strong>autoryzowana w domenie</strong> (<code>Get-DhcpServerInDC</code>).</li>
+        <li>Sprawdzę, czy <strong>zakres DHCP jest aktywny</strong> i czy nie został wyczerpany (wszystkie adresy przydzielone).</li>
+        <li>Zweryfikuję <strong>łączność sieciową</strong> między klientem a serwerem (kabel, przełącznik, VLAN, sieć wirtualna).</li>
+        <li>Sprawdzę <strong>logi DHCP</strong> w Event Viewer (<code>Microsoft-Windows-DHCP-Server/Operational</code>).</li>
+        <li>Sprawdzę, czy klient ma kartę sieciową ustawioną na <strong>DHCP</strong> (a nie statyczny adres) – <code>ipconfig /all</code>.</li>
+      </ol>
+      <p style="margin-top:.5rem;"><strong>Punktacja:</strong> 1 pkt za 2–3 trafne kroki, 2 pkt za 4+ trafne kroki lub bardzo precyzyjną odpowiedź. Kluczowe elementy: autoryzacja DHCP, aktywność zakresu, łączność sieciowa, logi, ustawienie karty na DHCP.</p>
+    </div>
+  </div>
+
+  <section class="score-section">
+    <h2>Punktacja i progi ocen</h2>
+    <table class="score-table">
+      <thead><tr><th>Pytanie</th><th>Rodzaj</th><th>Punkty</th></tr></thead>
+      <tbody>
+        <tr><td>1–6</td><td>Zamknięte</td><td class="center">12</td></tr>
+        <tr><td>7</td><td>Uzupełnienie</td><td class="center">4</td></tr>
+        <tr><td>8</td><td>Prawda / Fałsz</td><td class="center">4</td></tr>
+        <tr><td>9–10</td><td>Otwarte</td><td class="center">4</td></tr>
+        <tr><td colspan="2"><strong>RAZEM</strong></td><td class="center"><strong>24</strong></td></tr>
+      </tbody>
+    </table>
+
+    <table class="final-table">
+      <thead><tr><th>Punkty</th><th>Ocena</th></tr></thead>
+      <tbody>
+        <tr><td>23–24</td><td class="grade-cell">celujący</td></tr>
+        <tr><td>20–22</td><td class="grade-cell">bardzo dobry</td></tr>
+        <tr><td>16–19</td><td class="grade-cell">dobry</td></tr>
+        <tr><td>12–15</td><td class="grade-cell">dostateczny</td></tr>
+        <tr><td>8–11</td><td class="grade-cell">dopuszczający</td></tr>
+        <tr><td>0–7</td><td class="grade-cell">niedostateczny</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="doc-footer">
+    Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych • Technikum Informatyczne<br>
+    ASO – Administracja Systemami Operacyjnymi • prowadzący: Jarosław Okrajek<br>
+    Rozwiązanie testu • Temat 13 • DHCP i DNS w Windows Server
+  </div>
+
+</div>
+
+<div class="action-bar">
+  <button type="button" class="btn-pdf" id="btnPdf">📄 Zapisz do PDF</button>
+  <button type="button" class="btn-print" id="btnPrint">🖨 Drukuj</button>
+  <span class="hint">Przycisk „Zapisz do PDF" otworzy okno druku – w polu drukarki wybierz „Zapisz jako PDF".</span>
+</div>
+
+<script>
+  const btnPdf = document.getElementById('btnPdf');
+  const btnPrint = document.getElementById('btnPrint');
+  btnPdf.addEventListener('click', () => { if (!confirm('Otworzy się okno druku. Wybierz „Zapisz jako PDF". Kontynuować?')) return; setTimeout(() => window.print(), 100); });
+  btnPrint.addEventListener('click', () => window.print());
+  const dateInput = document.getElementById('student-date');
+  if (dateInput && !dateInput.value) {
+    const t = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    dateInput.value = `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+  }
+</script>
+</body>
+</html>

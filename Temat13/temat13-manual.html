@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASO – Temat 13 – Manual do zajęć</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif; background:#f1f5f9; color:#0f172a; line-height:1.55; padding:2rem 1rem 8rem; }
+  .container { max-width:1050px; margin:0 auto; background:#fff; padding:2.5rem 3rem; border-radius:14px; box-shadow:0 6px 30px rgba(15,23,42,.08); }
+  .school-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1.5rem; padding:.9rem 1.2rem; background:linear-gradient(90deg,#e0f2fe 0%,#f0f9ff 100%); border-left:5px solid #0369a1; border-radius:8px; margin-bottom:1.6rem; font-size:.9rem; }
+  .school-header .school-name { font-weight:700; color:#0c4a6e; line-height:1.3; }
+  .school-header .school-name small { display:block; font-weight:400; color:#475569; font-size:.82rem; margin-top:.15rem; }
+  .school-header .teacher { text-align:right; color:#334155; white-space:nowrap; }
+  .school-header .teacher strong { color:#0c4a6e; }
+  header.doc-header { border-bottom:3px solid #0ea5e9; padding-bottom:1rem; margin-bottom:1.5rem; }
+  header.doc-header .badge { display:inline-block; background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; padding:.25em .8em; border-radius:999px; font-size:.85rem; margin-bottom:.6rem; font-weight:700; }
+  h1 { font-size:1.7rem; line-height:1.2; margin-bottom:.4rem; color:#0f172a; font-weight:800; }
+  .manual-info { background:#f0f9ff; border-left:4px solid #38bdf8; border-radius:8px; padding:.9rem 1.2rem; margin-bottom:1.5rem; font-size:.92rem; color:#0c4a6e; line-height:1.5; }
+  .manual-info strong { color:#0369a1; }
+  .manual-info ul { padding-left:1.3em; margin:.4rem 0 0; }
+  .manual-info li { margin-bottom:.2rem; }
+  .env-warning { background:#fffbeb; border-left:4px solid #f59e0b; border-radius:8px; padding:.9rem 1.2rem; margin-bottom:1.5rem; font-size:.92rem; color:#78350f; line-height:1.5; }
+  .env-warning strong { color:#92400e; }
+  .env-warning ul { padding-left:1.3em; margin:.4rem 0 0; }
+  .env-warning li { margin-bottom:.2rem; }
+  h2 { font-size:1.35rem; color:#0369a1; margin:2rem 0 1rem; padding-bottom:.4rem; border-bottom:2px solid #e0f2fe; font-weight:800; }
+  h3 { font-size:1.05rem; color:#0f172a; margin:1.2rem 0 .6rem; font-weight:700; }
+  p, li { font-size:.97rem; }
+  ul, ol { padding-left:1.4em; margin:.6rem 0; }
+  li { margin-bottom:.35rem; }
+  table { width:100%; border-collapse:collapse; margin:.7rem 0; font-size:.93rem; }
+  th, td { padding:.55em .8em; border:1px solid #e2e8f0; text-align:left; vertical-align:top; }
+  th { background:#f0f9ff; color:#0369a1; font-weight:700; }
+  td.center { text-align:center; }
+  code { background:#f1f5f9; border:1px solid #e2e8f0; padding:.1em .4em; border-radius:4px; font-family:Consolas,"SF Mono",monospace; font-size:.9em; color:#0369a1; font-weight:600; }
+  .step { border:1px solid #e2e8f0; border-radius:12px; padding:1.2rem 1.5rem; margin-bottom:1.2rem; background:#fff; }
+  .step-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:.8rem; padding-bottom:.5rem; border-bottom:1px dashed #cbd5e1; }
+  .step-header h3 { font-size:1.05rem; color:#0369a1; margin:0; font-weight:800; }
+  .step-header .step-num { background:#e0f2fe; color:#0369a1; padding:.2em .7em; border-radius:999px; font-size:.78rem; font-weight:700; white-space:nowrap; }
+  .path { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:.5em .8em; font-family:Consolas,"SF Mono",monospace; font-size:.9rem; color:#0f172a; margin:.5rem 0; display:inline-block; }
+  .path strong { color:#0369a1; }
+  .terminal { background:#0f172a; border-radius:10px; padding:1rem 1.3rem; font-family:"SF Mono",Consolas,"Courier New",monospace; font-size:.92rem; line-height:1.7; color:#e2e8f0; margin:.8rem 0; overflow-x:auto; border:1px solid rgba(56,189,248,.2); }
+  .terminal .prompt { color:#4ade80; font-weight:700; }
+  .terminal .cmd { color:#e2e8f0; }
+  .terminal .out { color:#60a5fa; }
+  .terminal .comment { color:#64748b; font-style:italic; }
+  .terminal .warn { color:#f87171; font-weight:700; }
+  .note { background:#f0fdf4; border-left:4px solid #22c55e; border-radius:6px; padding:.8em 1.1em; margin:.8rem 0; font-size:.93rem; color:#14532d; }
+  .note strong { color:#15803d; }
+  .warning { background:#fffbeb; border-left:4px solid #f59e0b; border-radius:6px; padding:.8em 1.1em; margin:.8rem 0; font-size:.93rem; color:#78350f; }
+  .warning strong { color:#92400e; }
+  .danger { background:#fef2f2; border-left:4px solid #ef4444; border-radius:6px; padding:.8em 1.1em; margin:.8rem 0; font-size:.93rem; color:#7f1d1d; }
+  .danger strong { color:#b91c1c; }
+  .checklist { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:1rem 1.3rem; margin:1rem 0; }
+  .checklist h4 { font-size:.95rem; color:#0369a1; margin-bottom:.6rem; font-weight:800; }
+  .checklist label { display:flex; align-items:flex-start; gap:.5rem; font-size:.93rem; color:#334155; margin:.4rem 0; cursor:pointer; }
+  .checklist input[type="checkbox"] { width:1.05em; height:1.05em; accent-color:#0369a1; margin-top:.2em; flex-shrink:0; }
+  .doc-footer { margin-top:2.5rem; padding-top:1rem; border-top:1px solid #e2e8f0; text-align:center; color:#94a3b8; font-size:.82rem; line-height:1.5; }
+  .action-bar { position:fixed; bottom:0; left:0; right:0; background:rgba(15,23,42,.94); backdrop-filter:blur(10px); border-top:1px solid rgba(56,189,248,.3); padding:.9rem 1.5rem; display:flex; justify-content:center; align-items:center; gap:.7rem; z-index:999; box-shadow:0 -4px 20px rgba(0,0,0,.25); flex-wrap:wrap; }
+  .action-bar button { font-family:inherit; font-size:.95rem; padding:.7em 1.35em; border-radius:8px; cursor:pointer; border:1px solid transparent; font-weight:700; display:inline-flex; align-items:center; gap:.5rem; white-space:nowrap; }
+  .btn-pdf { background:linear-gradient(135deg,#22c55e,#16a34a); color:#fff; box-shadow:0 4px 14px rgba(34,197,94,.45); font-size:1rem; padding:.75em 1.6em; }
+  .btn-print { background:rgba(56,189,248,.15); color:#7dd3fc; border-color:rgba(56,189,248,.4); }
+  .action-bar .hint { color:#94a3b8; font-size:.8rem; flex-basis:100%; text-align:center; }
+  @media print {
+    @page { size:A4; margin:12mm; }
+    body { background:#fff; padding:0; font-size:10.5pt; }
+    .container { box-shadow:none; border-radius:0; padding:0; max-width:none; }
+    .action-bar { display:none !important; }
+    .step { break-inside:avoid; }
+    .school-header, .manual-info, .env-warning, .note, .warning, .danger, .terminal, .checklist { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    th { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+  @media (max-width:700px) {
+    .container { padding:1.5rem 1.2rem 12rem; }
+    h1 { font-size:1.3rem; }
+    .school-header { flex-direction:column; align-items:flex-start; }
+    .school-header .teacher { text-align:left; white-space:normal; }
+    .action-bar button { font-size:.85rem; padding:.6em 1em; }
+    .action-bar .hint { display:none; }
+    .terminal { font-size:.82rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="school-header">
+    <div class="school-name">
+      Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych
+      <small>Technikum Informatyczne</small>
+    </div>
+    <div class="teacher">prowadzący: <strong>Jarosław Okrajek</strong></div>
+  </div>
+
+  <header class="doc-header">
+    <div class="badge">ASO • Klasa I • Temat 13 • Manual do zajęć</div>
+    <h1>Usługi sieciowe w Windows Server – DHCP i DNS</h1>
+    <p style="color:#64748b; font-size:.95rem; margin-top:.3rem;">Instrukcja krok po kroku • 4 × 45 minut • laboratorium w maszynach wirtualnych</p>
+  </header>
+
+  <div class="manual-info">
+    <strong>Jak korzystać z manuala:</strong>
+    <ul>
+      <li>Manual prowadzi przez <strong>całe laboratorium</strong> – od instalacji ról po testowanie z klienta.</li>
+      <li>Każdy krok ma <strong>ścieżkę w GUI</strong> (gdzie klikać) oraz – jeśli dotyczy – <strong>polecenie w konsoli</strong>.</li>
+      <li>Kroki są ponumerowane zgodnie z kartą pracy – możesz je odhaczać w checklistach.</li>
+      <li>Wartości adresów (<code>192.168.50.x</code>, <code>lab.local</code>) są przykładowe – można je zmienić, byle zachować spójność.</li>
+    </ul>
+  </div>
+
+  <div class="env-warning">
+    <strong>Środowisko – przeczytaj przed startem:</strong>
+    <ul>
+      <li>Pracujemy w <strong>sieci izolowanej</strong> (VirtualBox: <em>Internal Network</em> lub <em>Host-only</em>).</li>
+      <li><strong>Nie uruchamiamy DHCP w sieci szkolnej</strong> – to poważny incydent sieciowy.</li>
+      <li>VM serwera: <code>Windows-Lab</code> (Windows Server 2022/2025), VM klienta: <code>Client-Lab</code> (Windows 10/11 lub Ubuntu).</li>
+      <li>Na VM serwera zalogowany jesteś jako <strong>administrator</strong> (konto z uprawnieniami).</li>
+      <li>Przed startem zrób <strong>migawkę (snapshot)</strong> VM – łatwo wrócisz do stanu początkowego.</li>
+    </ul>
+  </div>
+
+  <h2>0. Przygotowanie środowiska</h2>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Sprawdzenie sieci wirtualnej</h3>
+      <span class="step-num">Krok 0.1</span>
+    </div>
+    <p>Upewnij się, że obie VM są w tej samej sieci wirtualnej i widzą się nawzajem.</p>
+    <div class="path"><strong>VirtualBox → wybierz VM → Settings → Network → Adapter 1 → Attached to: <em>Internal Network</em> (np. <code>labnet</code>)</strong></div>
+    <p>Na VM serwera ustaw statyczny adres IP (np. <code>192.168.50.10</code>, maska <code>255.255.255.0</code>).</p>
+    <div class="path"><strong>Server Manager → Local Server → Ethernet → Properties → IPv4 → Use the following IP address</strong></div>
+    <div class="terminal">
+      <div><span class="comment"># Weryfikacja z konsoli (PowerShell / CMD):</span></div>
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">ipconfig /all</span></div>
+      <div><span class="out">IPv4 Address. . . . . . . . . . . : 192.168.50.10</span></div>
+      <div><span class="out">Subnet Mask . . . . . . . . . . . : 255.255.255.0</span></div>
+    </div>
+    <div class="note"><strong>Uwaga:</strong> adres <code>192.168.50.10</code> musi być <strong>poza pulą DHCP</strong> (pula to <code>192.168.50.100–200</code>).</div>
+  </div>
+
+  <h2>1. Instalacja roli DHCP</h2>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Dodanie roli DHCP Server</h3>
+      <span class="step-num">Krok 1.1</span>
+    </div>
+    <div class="path"><strong>Server Manager → Manage → Add Roles and Features</strong></div>
+    <ol>
+      <li>Before you begin → <strong>Next</strong>.</li>
+      <li>Installation type → <strong>Role-based or feature-based installation</strong> → Next.</li>
+      <li>Server selection → wybierz swój serwer → Next.</li>
+      <li>Server Roles → zaznacz <strong>DHCP Server</strong> → Add Features → Next.</li>
+      <li>Features → Next (domyślne).</li>
+      <li>DHCP Server → Next → Install.</li>
+    </ol>
+    <div class="warning"><strong>Po instalacji:</strong> pojawi się link <strong>Complete DHCP configuration</strong> – kliknij i dokończ konfigurację (m.in. autoryzacja w AD).</div>
+  </div>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Autoryzacja DHCP w domenie</h3>
+      <span class="step-num">Krok 1.2</span>
+    </div>
+    <p>W środowisku Active Directory serwer DHCP musi być autoryzowany, inaczej nie będzie przydzielał adresów.</p>
+    <div class="path"><strong>Server Manager → Tools → DHCP → IPv4 → kliknij prawym → Authorize</strong></div>
+    <div class="terminal">
+      <div><span class="comment"># Alternatywnie z PowerShell (jako administrator):</span></div>
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">Add-DhcpServerInDC -DnsName serwer.lab.local -IPAddress 192.168.50.10</span></div>
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">Get-DhcpServerInDC</span></div>
+    </div>
+    <div class="note"><strong>Efekt:</strong> w konsoli DHCP ikona serwera zmieni kolor na zielony – serwer jest autoryzowany.</div>
+  </div>
+
+  <h2>2. Tworzenie zakresu DHCP</h2>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Nowy zakres (scope)</h3>
+      <span class="step-num">Krok 2.1</span>
+    </div>
+    <div class="path"><strong>DHCP Manager → IPv4 → kliknij prawym → New Scope</strong></div>
+    <ol>
+      <li>Wizard → <strong>Next</strong>.</li>
+      <li>Name: <code>Lab-Scope</code> → Next.</li>
+      <li>Start IP address: <code>192.168.50.100</code>, End IP: <code>192.168.50.200</code>, Length: <code>24</code>, Subnet mask: <code>255.255.255.0</code> → Next.</li>
+      <li>Exclusions: pozostaw puste → Next.</li>
+      <li>Lease Duration: <code>8 days</code> → Next.</li>
+      <li>Configure DHCP Options: <strong>Yes, configure now</strong> → Next.</li>
+      <li>Router (Default Gateway): <code>192.168.50.10</code> → Add → Next.</li>
+      <li>DNS Server: <code>192.168.50.10</code> → Add → Next.</li>
+      <li>WINS Server: pozostaw puste → Next.</li>
+      <li>Activate Scope: <strong>Yes</strong> → Next → Finish.</li>
+    </ol>
+    <div class="terminal">
+      <div><span class="comment"># Alternatywnie z PowerShell:</span></div>
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">Add-DhcpServerv4Scope -Name "Lab-Scope" -StartRange 192.168.50.100 -EndRange 192.168.50.200 -SubnetMask 255.255.255.0 -LeaseDuration 8.00:00:00 -State Active</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Opcje zakresu (brama i DNS)</h3>
+      <span class="step-num">Krok 2.2</span>
+    </div>
+    <div class="path"><strong>DHCP Manager → IPv4 → Scope [Lab-Scope] → Scope Options → kliknij prawym → Configure Options</strong></div>
+    <ul>
+      <li>Zaznacz <strong>003 Router</strong> → wpisz <code>192.168.50.10</code> → Apply.</li>
+      <li>Zaznacz <strong>006 DNS Servers</strong> → wpisz <code>192.168.50.10</code> → Add → Apply.</li>
+    </ul>
+    <div class="terminal">
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">Set-DhcpServerv4OptionValue -ScopeId 192.168.50.0 -Router 192.168.50.10 -DnsServer 192.168.50.10</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Rezerwacja DHCP</h3>
+      <span class="step-num">Krok 2.3</span>
+    </div>
+    <p>Najpierw odczytaj adres MAC klienta.</p>
+    <div class="terminal">
+      <div><span class="comment"># Na VM klienta:</span></div>
+      <div><span class="prompt">C:\&gt;</span> <span class="cmd">ipconfig /all</span></div>
+      <div><span class="out">Physical Address. . . . . . . . . : 08-00-27-AB-CD-EF</span></div>
+    </div>
+    <div class="path"><strong>DHCP Manager → IPv4 → Scope [Lab-Scope] → Reservations → kliknij prawym → New Reservation</strong></div>
+    <ul>
+      <li>Reservation name: <code>Client-Lab</code></li>
+      <li>IP address: <code>192.168.50.150</code></li>
+      <li>MAC address: <code>08-00-27-AB-CD-EF</code> (Twój adres MAC)</li>
+      <li>Comment: <code>Rezerwacja dla klienta</code> → Add → Close.</li>
+    </ul>
+    <div class="terminal">
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">Add-DhcpServerv4Reservation -ScopeId 192.168.50.0 -IPAddress 192.168.50.150 -ClientId 08-00-27-AB-CD-EF -Description "Client-Lab"</span></div>
+    </div>
+  </div>
+
+  <h2>3. Instalacja i konfiguracja DNS</h2>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Dodanie roli DNS Server</h3>
+      <span class="step-num">Krok 3.1</span>
+    </div>
+    <div class="path"><strong>Server Manager → Manage → Add Roles and Features → Server Roles → DNS Server</strong></div>
+    <p>Przejdź przez kreator (Add Features → Next → Install). Po instalacji rola będzie widoczna w menu <strong>Tools → DNS</strong>.</p>
+    <div class="terminal">
+      <div><span class="comment"># Alternatywnie z PowerShell:</span></div>
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">Install-WindowsFeature -Name DNS -IncludeManagementTools</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Strefa wyszukiwania w przód</h3>
+      <span class="step-num">Krok 3.2</span>
+    </div>
+    <div class="path"><strong>DNS Manager → [nazwa serwera] → Forward Lookup Zones → kliknij prawym → New Zone</strong></div>
+    <ol>
+      <li>Wizard → Next.</li>
+      <li>Zone Type: <strong>Primary zone</strong>, zaznacz <strong>Store the zone in Active Directory</strong> → Next.</li>
+      <li>Active Directory Zone Replication Scope: domyślne → Next.</li>
+      <li>Zone Name: <code>lab.local</code> → Next.</li>
+      <li>Dynamic Update: <strong>Allow only secure dynamic updates</strong> → Next → Finish.</li>
+    </ol>
+    <div class="terminal">
+      <div><span class="comment"># Alternatywnie z PowerShell:</span></div>
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">Add-DnsServerPrimaryZone -Name "lab.local" -ReplicationScope "Domain" -DynamicUpdate Secure</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Rekordy A i CNAME</h3>
+      <span class="step-num">Krok 3.3</span>
+    </div>
+    <p><strong>Rekord A</strong> (host → IP):</p>
+    <div class="path"><strong>DNS Manager → Forward Lookup Zones → lab.local → kliknij prawym → New Host (A or AAAA)</strong></div>
+    <ul>
+      <li>Name: <code>serwer</code></li>
+      <li>IP address: <code>192.168.50.10</code></li>
+      <li>Zaznacz <strong>Create associated pointer (PTR) record</strong> (jeśli masz strefę w tył) → Add Host → OK.</li>
+    </ul>
+    <p><strong>Rekord CNAME</strong> (alias → nazwa):</p>
+    <div class="path"><strong>DNS Manager → Forward Lookup Zones → lab.local → kliknij prawym → New Alias (CNAME)</strong></div>
+    <ul>
+      <li>Alias name: <code>www</code></li>
+      <li>Fully qualified domain name (FQDN) for target host: <code>serwer.lab.local</code> → OK.</li>
+    </ul>
+    <div class="terminal">
+      <div><span class="comment"># Alternatywnie z PowerShell:</span></div>
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">Add-DnsServerResourceRecordA -Name "serwer" -ZoneName "lab.local" -IPv4Address 192.168.50.10 -CreatePtr</span></div>
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">Add-DnsServerResourceRecordCName -Name "www" -ZoneName "lab.local" -HostNameAlias "serwer.lab.local"</span></div>
+    </div>
+    <div class="warning"><strong>Pamiętaj:</strong> <code>CNAME</code> nie może wskazywać na inny <code>CNAME</code> w tej samej strefie – cel musi być rekordem <code>A</code> (lub nazwą spoza strefy).</div>
+  </div>
+
+  <h2>4. Testowanie z klienta</h2>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Pobranie adresu z DHCP</h3>
+      <span class="step-num">Krok 4.1</span>
+    </div>
+    <p>Na VM klienta ustaw kartę sieciową na DHCP:</p>
+    <div class="path"><strong>Settings → Network &amp; Internet → Ethernet → IP assignment: Automatic (DHCP)</strong></div>
+    <p>Następnie odśwież adres:</p>
+    <div class="terminal">
+      <div><span class="prompt">C:\&gt;</span> <span class="cmd">ipconfig /release</span></div>
+      <div><span class="prompt">C:\&gt;</span> <span class="cmd">ipconfig /renew</span></div>
+      <div><span class="prompt">C:\&gt;</span> <span class="cmd">ipconfig /all</span></div>
+      <div><span class="out">IPv4 Address. . . . . . . . . . . : 192.168.50.101</span></div>
+      <div><span class="out">Default Gateway . . . . . . . . . : 192.168.50.10</span></div>
+      <div><span class="out">DNS Servers . . . . . . . . . . . : 192.168.50.10</span></div>
+    </div>
+    <div class="note"><strong>Efekt:</strong> klient dostał adres z zakresu <code>192.168.50.100–200</code>, bramę i DNS z opcji zakresu.</div>
+    <div class="danger"><strong>Jeśli widzisz 169.254.x.x</strong> – to APIPA. Klient nie dostał odpowiedzi od DHCP. Sprawdź: autoryzację serwera, aktywność zakresu, sieć VM.</div>
+  </div>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Testowanie DNS</h3>
+      <span class="step-num">Krok 4.2</span>
+    </div>
+    <div class="terminal">
+      <div><span class="prompt">C:\&gt;</span> <span class="cmd">nslookup serwer.lab.local</span></div>
+      <div><span class="out">Server: 192.168.50.10</span></div>
+      <div><span class="out">Address: 192.168.50.10</span></div>
+      <div><span class="out">Name: serwer.lab.local</span></div>
+      <div><span class="out">Address: 192.168.50.10</span></div>
+      <div style="margin-top:.6rem;"><span class="prompt">C:\&gt;</span> <span class="cmd">nslookup www.lab.local</span></div>
+      <div><span class="out">www.lab.local → serwer.lab.local → 192.168.50.10</span></div>
+      <div style="margin-top:.6rem;"><span class="prompt">C:\&gt;</span> <span class="cmd">ping www.lab.local</span></div>
+      <div><span class="out">Reply from 192.168.50.10: bytes=32 time&lt;1ms TTL=128</span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-header">
+      <h3>Diagnostyka i logi</h3>
+      <span class="step-num">Krok 4.3</span>
+    </div>
+    <div class="terminal">
+      <div><span class="comment"># Czyszczenie i podgląd cache DNS:</span></div>
+      <div><span class="prompt">C:\&gt;</span> <span class="cmd">ipconfig /flushdns</span></div>
+      <div><span class="prompt">C:\&gt;</span> <span class="cmd">ipconfig /displaydns</span></div>
+    </div>
+    <p>Logi DHCP:</p>
+    <div class="path"><strong>Server Manager → Tools → Event Viewer → Applications and Services Logs → Microsoft → Windows → DHCP-Server</strong></div>
+    <p>Szukaj zdarzeń o ID <strong>10</strong> (przydzielenie adresu) i <strong>11</strong> (odnowienie dzierżawy).</p>
+    <div class="terminal">
+      <div><span class="comment"># Alternatywnie z PowerShell:</span></div>
+      <div><span class="prompt">PS C:\&gt;</span> <span class="cmd">Get-WinEvent -LogName "Microsoft-Windows-DHCP-Server/Operational" -MaxEvents 20</span></div>
+    </div>
+  </div>
+
+  <h2>5. Typowe problemy i szybka naprawa</h2>
+  <table>
+    <thead><tr><th style="width:35%;">Objaw</th><th>Co sprawdzić / jak naprawić</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Klient ma adres <code>169.254.x.x</code> (APIPA)</td>
+        <td>Brak odpowiedzi DHCP. Sprawdź: czy serwer jest autoryzowany (<code>Get-DhcpServerInDC</code>), czy zakres jest aktywny, czy VM są w tej samej sieci wirtualnej.</td>
+      </tr>
+      <tr>
+        <td><code>nslookup</code> nie działa</td>
+        <td>Klient nie ma ustawionego serwera DNS. Sprawdź <code>ipconfig /all</code> – czy DNS wskazuje na <code>192.168.50.10</code>.</td>
+      </tr>
+      <tr>
+        <td>Zmiana w DNS nie działa od razu</td>
+        <td>Cache DNS. Wykonaj <code>ipconfig /flushdns</code>, sprawdź <code>ipconfig /displaydns</code>.</td>
+      </tr>
+      <tr>
+        <td>Nie można zapisać strefy DNS</td>
+        <td>Brak uprawnień. Potrzebny administrator domeny lub członkostwo w grupie <code>DnsAdmins</code>.</td>
+      </tr>
+      <tr>
+        <td>Nie można dodać rekordu CNAME</td>
+        <td>Sprawdź, czy cel CNAME istnieje jako rekord A. CNAME nie może wskazywać na inny CNAME w tej samej strefie.</td>
+      </tr>
+      <tr>
+        <td>DHCP nie przydziela adresów mimo instalacji</td>
+        <td>Sprawdź autoryzację (<code>Authorize</code>), aktywność zakresu (<code>State: Active</code>), czy pula nie jest wyczerpana.</td>
+      </tr>
+      <tr>
+        <td>Klient dostaje adres spoza zakresu</td>
+        <td>Może istnieć inny serwer DHCP w sieci lub klient ma adres statyczny. Sprawdź <code>ipconfig /all</code> – <code>DHCP Enabled: Yes/No</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Checklista ucznia – odhacz po kolei</h2>
+  <div class="checklist">
+    <h4>Przygotowanie</h4>
+    <label><input type="checkbox"> VM serwera i klienta w tej samej sieci izolowanej</label>
+    <label><input type="checkbox"> Serwer ma statyczny adres <code>192.168.50.10</code></label>
+    <label><input type="checkbox"> Zrobiona migawka (snapshot) VM</label>
+  </div>
+  <div class="checklist">
+    <h4>DHCP</h4>
+    <label><input type="checkbox"> Zainstalowana rola DHCP Server</label>
+    <label><input type="checkbox"> Serwer DHCP autoryzowany w domenie</label>
+    <label><input type="checkbox"> Utworzony zakres <code>Lab-Scope</code> (100–200, /24, 8 dni)</label>
+    <label><input type="checkbox"> Skonfigurowane opcje zakresu: Router i DNS = <code>192.168.50.10</code></label>
+    <label><input type="checkbox"> Utworzona rezerwacja <code>192.168.50.150</code> dla MAC klienta</label>
+  </div>
+  <div class="checklist">
+    <h4>DNS</h4>
+    <label><input type="checkbox"> Zainstalowana rola DNS Server</label>
+    <label><input type="checkbox"> Utworzona strefa <code>lab.local</code> (główna, integrowana z AD)</label>
+    <label><input type="checkbox"> Dodany rekord A: <code>serwer.lab.local → 192.168.50.10</code></label>
+    <label><input type="checkbox"> Dodany rekord CNAME: <code>www.lab.local → serwer.lab.local</code></label>
+  </div>
+  <div class="checklist">
+    <h4>Testy</h4>
+    <label><input type="checkbox"> Klient pobrał adres z DHCP (<code>ipconfig /renew</code>)</label>
+    <label><input type="checkbox"> Klient ma bramę i DNS z opcji zakresu</label>
+    <label><input type="checkbox"> <code>nslookup serwer.lab.local</code> zwraca <code>192.168.50.10</code></label>
+    <label><input type="checkbox"> <code>nslookup www.lab.local</code> zwraca <code>192.168.50.10</code></label>
+    <label><input type="checkbox"> <code>ping www.lab.local</code> działa</label>
+    <label><input type="checkbox"> Wykonane <code>ipconfig /flushdns</code> i sprawdzone logi DHCP</label>
+  </div>
+
+  <h2>7. Szybka ściągawka poleceń</h2>
+  <table>
+    <thead><tr><th style="width:45%;">Polecenie (PowerShell / CMD)</th><th>Co robi</th></tr></thead>
+    <tbody>
+      <tr><td><code>ipconfig /all</code></td><td>Pełna konfiguracja sieci klienta (IP, MAC, DNS, DHCP)</td></tr>
+      <tr><td><code>ipconfig /release</code></td><td>Zwalnia dzierżawę DHCP</td></tr>
+      <tr><td><code>ipconfig /renew</code></td><td>Pobiera nowy adres z DHCP</td></tr>
+      <tr><td><code>ipconfig /flushdns</code></td><td>Czyści lokalny cache DNS</td></tr>
+      <tr><td><code>ipconfig /displaydns</code></td><td>Pokazuje zawartość cache DNS</td></tr>
+      <tr><td><code>nslookup &lt;nazwa&gt;</code></td><td>Pyta serwer DNS o adres nazwy</td></tr>
+      <tr><td><code>nslookup -type=CNAME &lt;nazwa&gt;</code></td><td>Pyta o rekord CNAME</td></tr>
+      <tr><td><code>ping &lt;nazwa&gt;</code></td><td>Testuje łączność i rozwiązywanie nazw</td></tr>
+      <tr><td><code>Add-DhcpServerInDC</code></td><td>Autoryzacja serwera DHCP w AD</td></tr>
+      <tr><td><code>Get-DhcpServerInDC</code></td><td>Lista autoryzowanych serwerów DHCP</td></tr>
+      <tr><td><code>Add-DhcpServerv4Scope</code></td><td>Tworzenie zakresu DHCP</td></tr>
+      <tr><td><code>Set-DhcpServerv4OptionValue</code></td><td>Ustawianie opcji zakresu (brama, DNS)</td></tr>
+      <tr><td><code>Add-DhcpServerv4Reservation</code></td><td>Tworzenie rezerwacji DHCP</td></tr>
+      <tr><td><code>Install-WindowsFeature -Name DNS</code></td><td>Instalacja roli DNS</td></tr>
+      <tr><td><code>Add-DnsServerPrimaryZone</code></td><td>Tworzenie strefy DNS</td></tr>
+      <tr><td><code>Add-DnsServerResourceRecordA</code></td><td>Dodanie rekordu A</td></tr>
+      <tr><td><code>Add-DnsServerResourceRecordCName</code></td><td>Dodanie rekordu CNAME</td></tr>
+      <tr><td><code>Get-WinEvent -LogName "Microsoft-Windows-DHCP-Server/Operational"</code></td><td>Odczyt logów DHCP</td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. Plan „B" – gdy brakuje czasu</h2>
+  <ul>
+    <li><strong>Priorytet:</strong> kroki 1.1, 2.1, 2.2, 3.1, 3.2, 3.3, 4.1, 4.2 – uczeń musi umieć zainstalować role, utworzyć zakres, strefę i przetestować usługi.</li>
+    <li><strong>Rezerwacja DHCP</strong> (krok 2.3) – można pokazać tylko nauczycielowi.</li>
+    <li><strong>Diagnostyka i logi</strong> (krok 4.3) – pokaz nauczyciela, uczniowie zapisują wyniki.</li>
+    <li><strong>Strefa wyszukiwania w tył (PTR)</strong> – pominąć lub przenieść na kolejną lekcję.</li>
+  </ul>
+  <div class="danger">
+    <strong>W żadnym wypadku nie pomijamy:</strong> wyjaśnienia roli DHCP i DNS oraz różnicy między adresem statycznym a dzierżawionym – to sedno lekcji.
+  </div>
+
+  <div class="doc-footer">
+    Zespół Szkół im. Emila Godlewskiego w Piotrkowicach Małych • Technikum Informatyczne<br>
+    ASO – Administracja Systemami Operacyjnymi • prowadzący: Jarosław Okrajek<br>
+    Manual do zajęć • Temat 13 • DHCP i DNS w Windows Server
+  </div>
+
+</div>
+
+<div class="action-bar">
+  <button type="button" class="btn-pdf" id="btnPdf">📄 Zapisz do PDF</button>
+  <button type="button" class="btn-print" id="btnPrint">🖨 Drukuj</button>
+  <span class="hint">Przycisk „Zapisz do PDF" otworzy okno druku – w polu drukarki wybierz „Zapisz jako PDF".</span>
+</div>
+
+<script>
+  const btnPdf = document.getElementById('btnPdf');
+  const btnPrint = document.getElementById('btnPrint');
+  btnPdf.addEventListener('click', () => {
+    if (!confirm('Otworzy się okno druku. Wybierz „Zapisz jako PDF". Kontynuować?')) return;
+    setTimeout(() => window.print(), 100);
+  });
+  btnPrint.addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
